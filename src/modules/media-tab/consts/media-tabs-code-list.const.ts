@@ -3,4 +3,6 @@ export const MEDIA_TABS_CODE_LIST = [
   "temporadas",
   "ovas",
   "especiais",
+  "galeria",
+  "arquivos",
 ] as const;

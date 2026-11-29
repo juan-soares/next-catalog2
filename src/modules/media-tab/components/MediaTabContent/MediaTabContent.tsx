@@ -1,10 +1,12 @@
 import type { MediaTabCode } from "@/modules/media-tab/types";
 import type { MediaView } from "@/modules/media/types";
 import {
+  MediaTabGallery,
   MediaTabInfo,
   MediaTabOvas,
   MediaTabSeasons,
   MediaTabSpecials,
+  MediaTabFiles,
 } from "@/modules/media-tab/components";
 import { MEDIA_CATEGORIES_STRUCTURE_CONSUMED_CONFIG } from "@/modules/media-category-structure/consts";
 import { MEDIA_CATEGORIES_CONFIG } from "@/modules/media-category/consts";
@@ -61,6 +63,12 @@ export function MediaTabContent({ media, currentTab, currentNumber }: Props) {
         />
       );
     }
+
+    case "galeria":
+      return <MediaTabGallery gallery={media.gallery} />;
+
+    case "arquivos":
+      return <MediaTabFiles files={media.files} />;
 
     default:
       return <MediaTabInfo media={media} />;
