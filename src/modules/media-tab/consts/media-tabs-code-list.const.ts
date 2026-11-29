@@ -1,1 +1,6 @@
-export const MEDIA_TABS_CODE_LIST = ["info", "temporadas"] as const;
+export const MEDIA_TABS_CODE_LIST = [
+  "info",
+  "temporadas",
+  "ovas",
+  "especiais",
+] as const;

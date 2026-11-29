@@ -59,8 +59,60 @@ export const mediasViewMock: MediaView[] = [
 
     details: {
       collections: {
-        seasons: [],
-        ovas: [],
+        seasons: [
+          {
+            id: "asas",
+            number: 1,
+            title: "",
+            releaseYear: 2020,
+            languages: [{ id: "asa", label: "Portugues" }],
+            resolutions: [{ id: "asas", label: "4k" }],
+            cover: {
+              src: "/assets/medias/naruto-2020-HeHe/season-1-cover.jpg",
+              alt: "Capa da temporada 1 de Naruto",
+            },
+            synopsis: "KASKAk skaks kasajjsajs jajsjahakso  askask kask.",
+            status: { acquired: false, consumed: false },
+            units: [
+              {
+                id: "asas",
+                number: 1,
+                title: "Era uma vez!",
+                status: {
+                  acquired: false,
+                  consumed: false,
+                },
+              },
+            ],
+          },
+        ],
+        ovas: [
+          {
+            id: "asas",
+            number: 1,
+            title: "Perdido na neve",
+            releaseYear: 2020,
+            languages: [{ id: "asa", label: "Portugues" }],
+            resolutions: [{ id: "asas", label: "4k" }],
+            cover: {
+              src: "/assets/medias/naruto-2020-HeHe/ova-1-cover.jpg",
+              alt: "Capa da ova 1 de Naruto",
+            },
+            synopsis: "KASKAk skaks kasajjsajs jajsjahakso  askask kask.",
+            status: { acquired: false, consumed: false },
+            units: [
+              {
+                id: "asas",
+                number: 1,
+                title: "Querido diario",
+                status: {
+                  acquired: false,
+                  consumed: false,
+                },
+              },
+            ],
+          },
+        ],
         specials: [],
       },
     },

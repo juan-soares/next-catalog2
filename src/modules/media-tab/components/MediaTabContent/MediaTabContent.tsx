@@ -1,6 +1,13 @@
 import type { MediaTabCode } from "@/modules/media-tab/types";
 import type { MediaView } from "@/modules/media/types";
-import { MediaTabInfo, MediaTabSeasons } from "@/modules/media-tab/components";
+import {
+  MediaTabInfo,
+  MediaTabOvas,
+  MediaTabSeasons,
+  MediaTabSpecials,
+} from "@/modules/media-tab/components";
+import { MEDIA_CATEGORIES_STRUCTURE_CONSUMED_CONFIG } from "@/modules/media-category-structure/consts";
+import { MEDIA_CATEGORIES_CONFIG } from "@/modules/media-category/consts";
 
 type Props = {
   media: MediaView;
@@ -9,18 +16,48 @@ type Props = {
 };
 
 export function MediaTabContent({ media, currentTab, currentNumber }: Props) {
+  const categoryUrl = MEDIA_CATEGORIES_CONFIG[media.categoryCode].url;
+  const consumedLabel =
+    MEDIA_CATEGORIES_STRUCTURE_CONSUMED_CONFIG[media.categoryStructure];
+
   switch (currentTab) {
     case "info":
       return <MediaTabInfo media={media} />;
 
     case "temporadas": {
-      if (media.categoryStructure !== "episodic") return;
+      if (media.categoryStructure !== "episodic") return null;
 
       return (
         <MediaTabSeasons
-          url={media.url}
+          categoryUrl={categoryUrl}
           seasons={media.details.collections.seasons}
           currentNumber={currentNumber}
+          consumedLabel={consumedLabel}
+        />
+      );
+    }
+
+    case "ovas": {
+      if (media.categoryStructure !== "episodic") return null;
+
+      return (
+        <MediaTabOvas
+          ovas={media.details.collections.ovas}
+          currentNumber={currentNumber}
+          consumedLabel={consumedLabel}
+        />
+      );
+    }
+
+    case "especiais": {
+      if (media.categoryStructure !== "episodic") return null;
+
+      return (
+        <MediaTabSpecials
+          categoryUrl={categoryUrl}
+          specials={media.details.collections.specials}
+          currentNumber={currentNumber}
+          consumedLabel={consumedLabel}
         />
       );
     }
