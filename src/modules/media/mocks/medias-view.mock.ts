@@ -53,7 +53,13 @@ export const mediasViewMock: MediaView[] = [
       next: null,
     },
 
-    gallery: [],
+    gallery: [
+      {
+        id: "123",
+        alt: "Imagem 1 de Naruto.",
+        src: "/assets/media/naruto-2020-HeHe/gallery-1.jpg",
+      },
+    ],
 
     files: [],
 

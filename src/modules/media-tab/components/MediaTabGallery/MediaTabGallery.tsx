@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { MediaViewGalleryItem } from "@/modules/media/types";
+import { IncludeMediaImageForm } from "@/modules/media-image/components";
 
 type Props = {
   gallery: MediaViewGalleryItem[];
@@ -10,17 +11,17 @@ export function MediaTabGallery({ gallery }: Props) {
     <section>
       <h2>Galeria</h2>
 
+      <IncludeMediaImageForm imageNumber={gallery.length + 1} />
+
       {!gallery.length && <p>Sem registros.</p>}
 
-      {gallery.map((image) => (
-        <Image
-          key={image.id}
-          src={image.src}
-          alt={image.alt}
-          width={60}
-          height={60}
-        />
-      ))}
+      <ul>
+        {gallery.map(({ id, src, alt }) => (
+          <li key={id}>
+            <Image key={id} src={src} alt={alt} width={60} height={60} />
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
