@@ -65,7 +65,7 @@ export function MediaTabContent({ media, currentTab, currentNumber }: Props) {
     }
 
     case "galeria":
-      return <MediaTabGallery gallery={media.gallery} />;
+      return <MediaTabGallery mediaId={media.id} gallery={media.gallery} />;
 
     case "arquivos":
       return <MediaTabFiles files={media.files} />;

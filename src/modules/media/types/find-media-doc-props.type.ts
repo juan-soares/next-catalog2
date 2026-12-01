@@ -1,7 +1,5 @@
-import { MediaView } from "./media-view.type";
-
 export type FindMediaDocProps = {
   q?: string;
-  fields?: { slug: string };
+  fields?: { id?: string; slug?: string };
   sort?: string;
 };

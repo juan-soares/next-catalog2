@@ -5,13 +5,16 @@ import { connectToMongoDB } from "@/shared/libs/mongoose";
 import type { FindMediaDocProps, MediaView } from "@/modules/media/types";
 
 export async function findMedia({
-  fields = { slug: "" },
-}: FindMediaDocProps): Promise<MediaView> {
+  fields,
+}: FindMediaDocProps): Promise<MediaView | null> {
   await connectToMongoDB();
 
-  const media = mediasViewMock.find((media) => media.slug === fields.slug);
+  const media = mediasViewMock.find((media) => {
+    if (fields?.id) return media.id === fields.id;
+    if (fields?.slug) return media.slug === fields.slug;
 
-  if (!media) throw new Error("Midia nao encontrada");
+    return false;
+  });
 
-  return media;
+  return media ?? null;
 }

@@ -3,6 +3,7 @@
 import z from "zod";
 import type { ActionResponse } from "@/shared/types";
 import { includeMediaImageSchema } from "@/modules/media-image/schemas";
+import { includeMediaImage } from "@/modules/media-image/services";
 
 export async function includeMediaImageAction(
   _prevState: ActionResponse,
@@ -11,6 +12,7 @@ export async function includeMediaImageAction(
   const result = includeMediaImageSchema.safeParse({
     mediaId: formData.get("mediaId"),
     imageNumber: formData.get("imageNumber"),
+    file: formData.get("file"),
   });
 
   if (!result.success) {
@@ -25,7 +27,9 @@ export async function includeMediaImageAction(
     };
   }
 
-  const mediaUrl = await includeMediaImage(result.data.id);
+  const { mediaId, file } = result.data;
+
+  const mediaUrl = await includeMediaImage(mediaId, file);
 
   if (!mediaUrl) {
     return {
@@ -37,6 +41,6 @@ export async function includeMediaImageAction(
   return {
     status: "success",
     message: "Imagem adicionada com sucesso!",
-    redirectTo: `${mediaUrl}?tab=galeria}`,
+    redirectTo: `${mediaUrl}?tab=galeria`,
   };
 }

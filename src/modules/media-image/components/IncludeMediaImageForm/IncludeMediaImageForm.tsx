@@ -1,8 +1,8 @@
 "use client";
 
-import { useActionState } from "react";
 import type { ActionResponse } from "@/shared/types";
-import { includeMediaImageAction } from "@/modules/media-image/actions";
+import { FeedbackModal } from "@/shared/components";
+import { useIncludeMediaImage } from "@/modules/media-image/hooks";
 
 type Props = {
   mediaId: string;
@@ -14,20 +14,25 @@ const initialFormState: ActionResponse = {
 };
 
 export function IncludeMediaImageForm({ mediaId, imageNumber }: Props) {
-  const [state, formAction, isPending] = useActionState(
-    includeMediaImageAction,
-    initialFormState,
-  );
+  const { formAction, isPending, modalIsOpen, state, handleClose } =
+    useIncludeMediaImage(initialFormState);
 
   return (
     <form action={formAction}>
-      <input type="hidden" name="mediaId" value={mediaId} required />
-      <input type="hidden" name="imageNumber" value={imageNumber} required />
-      <input type="file" name={`gallery`} required />
+      <input type="hidden" name="mediaId" value={mediaId} />
+      <input type="hidden" name="imageNumber" value={imageNumber} />
+      <input
+        type="file"
+        name="file"
+        accept="image/png,image/jpeg,image/webp"
+        required
+      />
 
       <button type="submit" disabled={isPending}>
-        Adicionar
+        {isPending ? "Enviando..." : "Adicionar"}
       </button>
+
+      {modalIsOpen && <FeedbackModal status={state} onClose={handleClose} />}
     </form>
   );
 }
