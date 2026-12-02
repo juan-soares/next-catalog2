@@ -1,5 +1,11 @@
 import type { MediaTabCode, MediaTabInfo } from "@/modules/media-tab/types";
-import { FilesIcon, ImagesIcon, InfoIcon, TvIcon } from "lucide-react";
+import {
+  FilesIcon,
+  ForwardIcon,
+  ImagesIcon,
+  InfoIcon,
+  TvIcon,
+} from "lucide-react";
 
 export const MEDIA_TABS_CONFIG = {
   info: {
@@ -36,5 +42,11 @@ export const MEDIA_TABS_CONFIG = {
     label: "Arquivos",
     param: "?tab=arquivos",
     icon: FilesIcon,
+  },
+
+  continuidade: {
+    label: "Continuidade",
+    param: "?tab=continuidade",
+    icon: ForwardIcon,
   },
 } satisfies Record<MediaTabCode, MediaTabInfo>;

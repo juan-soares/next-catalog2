@@ -7,6 +7,7 @@ import {
   MediaTabSeasons,
   MediaTabSpecials,
   MediaTabFiles,
+  MediaTabContinuity,
 } from "@/modules/media-tab/components";
 import { MEDIA_CATEGORIES_STRUCTURE_CONSUMED_CONFIG } from "@/modules/media-category-structure/consts";
 import { MEDIA_CATEGORIES_CONFIG } from "@/modules/media-category/consts";
@@ -69,6 +70,9 @@ export function MediaTabContent({ media, currentTab, currentNumber }: Props) {
 
     case "arquivos":
       return <MediaTabFiles files={media.files} />;
+
+    case "continuidade":
+      return <MediaTabContinuity continuity={media.continuity} />;
 
     default:
       return <MediaTabInfo media={media} />;

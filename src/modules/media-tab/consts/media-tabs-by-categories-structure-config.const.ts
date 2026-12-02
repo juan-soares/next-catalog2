@@ -2,7 +2,15 @@ import type { MediaCategoriesStructureCode } from "@/modules/media-category-stru
 import type { MediaTabCode } from "@/modules/media-tab/types";
 
 export const MEDIA_TABS_BY_CATEGORIES_STRUCTURE_CONFIG = {
-  episodic: ["info", "temporadas", "ovas", "especiais", "galeria", "arquivos"],
+  episodic: [
+    "info",
+    "temporadas",
+    "ovas",
+    "especiais",
+    "galeria",
+    "arquivos",
+    "continuidade",
+  ],
   game: ["info"],
   movie: ["info"],
   book: ["info"],

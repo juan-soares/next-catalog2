@@ -50,7 +50,20 @@ export const mediasViewMock: MediaView[] = [
 
     continuity: {
       previous: null,
-      next: null,
+      next: {
+        id: "123",
+        slug: "naruto-shippuden-2020-HeHe",
+        url: "/animes/naruto-shippuden-2020-HeHe",
+        title: "Naruto Shippuden",
+        cover: {
+          src: "/assets/medias/naruto-shippuden-2020-HeHe/cover.jpg",
+          alt: "Capa do anime Naruto Shippuden.",
+        },
+        release: {
+          date: "2020-01-01",
+          year: 2020,
+        },
+      },
     },
 
     gallery: [
