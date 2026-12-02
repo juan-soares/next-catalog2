@@ -1,6 +1,5 @@
-import Image from "next/image";
-import Link from "next/link";
 import type { MediaViewBase } from "@/modules/media/types";
+import { FranchiseLogo } from "@/modules/franchise/components";
 
 type Props = Pick<MediaViewBase, "franchises">;
 
@@ -16,32 +15,14 @@ export function MediaTabFranchises({ franchises }: Props) {
       <article>
         <h3>Principal:</h3>
 
-        <article>
-          <Link href={main.url}>
-            <Image
-              src={main.logo.src}
-              alt={main.logo.alt}
-              width={60}
-              height={60}
-            />
-          </Link>
-        </article>
+        <FranchiseLogo franchise={main} showTitle />
       </article>
 
       <div>
         <h3>Sub-Franquias:</h3>
 
         {subs.map((franchise) => (
-          <article key={franchise.id}>
-            <Link href={franchise.url}>
-              <Image
-                src={franchise.logo.src}
-                alt={franchise.logo.alt}
-                width={60}
-                height={60}
-              />
-            </Link>
-          </article>
+          <FranchiseLogo key={franchise.id} franchise={franchise} showTitle />
         ))}
       </div>
     </section>
