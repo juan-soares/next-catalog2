@@ -6,21 +6,19 @@ import { useIncludeMediaImage } from "@/modules/media-image/hooks";
 
 type Props = {
   mediaId: string;
-  imageNumber: number;
 };
 
 const initialFormState: ActionResponse = {
   status: "",
 };
 
-export function IncludeMediaImageForm({ mediaId, imageNumber }: Props) {
+export function IncludeMediaImageForm({ mediaId }: Props) {
   const { formAction, isPending, state, isModalOpen, handleClose } =
     useIncludeMediaImage(initialFormState);
 
   return (
     <form action={formAction}>
       <input type="hidden" name="mediaId" value={mediaId} />
-      <input type="hidden" name="imageNumber" value={imageNumber} />
       <input
         type="file"
         name="file"

@@ -12,10 +12,7 @@ export function MediaTabGallery({ mediaId, gallery }: Props) {
     <section>
       <h2>Galeria</h2>
 
-      <IncludeMediaImageForm
-        mediaId={mediaId}
-        imageNumber={gallery.length + 1}
-      />
+      <IncludeMediaImageForm mediaId={mediaId} />
 
       {!gallery.length && <p>Sem registros.</p>}
 

@@ -12,7 +12,6 @@ export async function includeMediaImageAction(
   try {
     const result = includeMediaImageSchema.safeParse({
       mediaId: formData.get("mediaId"),
-      imageNumber: formData.get("imageNumber"),
       file: formData.get("file"),
     });
 
@@ -24,13 +23,13 @@ export async function includeMediaImageAction(
       };
     }
 
-    const { mediaId, file, imageNumber } = result.data;
-    const mediaUrl = await includeMediaImage(mediaId, file, imageNumber);
+    const { mediaId, file } = result.data;
+    const includeMediaImageResponse = await includeMediaImage(mediaId, file);
 
-    if (!mediaUrl) {
+    if (!includeMediaImageResponse.ok) {
       return {
         status: "error",
-        message: "A mídia pesquisada não foi encontrada.",
+        message: includeMediaImageResponse.message,
       };
     }
 
@@ -39,7 +38,7 @@ export async function includeMediaImageAction(
     return {
       status: "success",
       message: "Imagem adicionada com sucesso!",
-      redirectTo: `${mediaUrl}?tab=galeria`,
+      redirectTo: `${includeMediaImageResponse.data}?tab=galeria`,
     };
   } catch (error) {
     console.error("[includeMediaImageAction]: Erro inesperado.", error);
