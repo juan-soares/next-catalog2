@@ -1,3 +1,4 @@
+import { MEDIA_CATEGORIES_CONFIG } from "@/modules/media-category/consts";
 import type { MediaViewBase, MediaViewLabel } from "@/modules/media/types";
 import { title } from "process";
 
@@ -6,6 +7,7 @@ export default async function AddAnimePage() {
     { id: "pt-br", label: "Português (Brasil)" },
   ];
   const genres: MediaViewLabel[] = [{ id: "teste", label: "oi" }];
+  const universes: MediaViewLabel[] = [{ id: "asa", label: "asa" }];
   const themes: MediaViewLabel[] = [{ id: "asa", label: "Acao" }];
   const medias: MediaViewBase[] = [];
 
@@ -14,6 +16,8 @@ export default async function AddAnimePage() {
       <h1>Adicionar Anime</h1>
 
       <form>
+        <input type="hidden" name="categoryCode" value="anime" />
+
         <fieldset>
           <legend>Informações Gerais:</legend>
 
@@ -91,6 +95,17 @@ export default async function AddAnimePage() {
             {languages.map(({ id, label }) => (
               <div key={id}>
                 <input type="checkbox" id={id} name="languageIds" value={id} />
+                <label htmlFor={id}>{label}</label>
+              </div>
+            ))}
+          </div>
+
+          <div>
+            <label>Universos:</label>
+
+            {universes.map(({ id, label }) => (
+              <div key={id}>
+                <input type="checkbox" id={id} name="universeIds" value={id} />
                 <label htmlFor={id}>{label}</label>
               </div>
             ))}
