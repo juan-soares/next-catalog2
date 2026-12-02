@@ -10,6 +10,7 @@ export const MEDIA_TABS_BY_CATEGORIES_STRUCTURE_CONFIG = {
     "galeria",
     "arquivos",
     "continuidade",
+    "franquias",
   ],
   game: ["info"],
   movie: ["info"],

@@ -9,5 +9,6 @@ export * from "./MediaTabSpecials";
 export * from "./MediaTabGallery";
 export * from "./MediaTabFiles";
 export * from "./MediaTabContinuity";
+export * from "./MediaTabFranchises";
 
 export * from "./MediaTabContent";

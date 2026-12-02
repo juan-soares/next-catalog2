@@ -4,6 +4,7 @@ import {
   ForwardIcon,
   ImagesIcon,
   InfoIcon,
+  Layers2Icon,
   TvIcon,
 } from "lucide-react";
 
@@ -48,5 +49,11 @@ export const MEDIA_TABS_CONFIG = {
     label: "Continuidade",
     param: "?tab=continuidade",
     icon: ForwardIcon,
+  },
+
+  franquias: {
+    label: "Franquias",
+    param: "?tab=franquias",
+    icon: Layers2Icon,
   },
 } satisfies Record<MediaTabCode, MediaTabInfo>;

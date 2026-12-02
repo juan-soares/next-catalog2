@@ -6,4 +6,5 @@ export const MEDIA_TABS_CODE_LIST = [
   "galeria",
   "arquivos",
   "continuidade",
+  "franquias",
 ] as const;
