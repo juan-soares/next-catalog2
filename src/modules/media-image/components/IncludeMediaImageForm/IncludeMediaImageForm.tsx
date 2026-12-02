@@ -14,7 +14,7 @@ const initialFormState: ActionResponse = {
 };
 
 export function IncludeMediaImageForm({ mediaId, imageNumber }: Props) {
-  const { formAction, isPending, modalIsOpen, state, handleClose } =
+  const { formAction, isPending, state, isModalOpen, handleClose } =
     useIncludeMediaImage(initialFormState);
 
   return (
@@ -32,7 +32,7 @@ export function IncludeMediaImageForm({ mediaId, imageNumber }: Props) {
         {isPending ? "Enviando..." : "Adicionar"}
       </button>
 
-      {modalIsOpen && <FeedbackModal status={state} onClose={handleClose} />}
+      {isModalOpen && <FeedbackModal status={state} onClose={handleClose} />}
     </form>
   );
 }

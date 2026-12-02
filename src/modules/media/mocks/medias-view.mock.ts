@@ -4,7 +4,7 @@ export const mediasViewMock: MediaView[] = [
   {
     id: "1235",
     slug: "naruto-2020-HeHe",
-    url: "/animes/naruto-202-HeHe",
+    url: "/animes/naruto-2020-HeHe",
 
     categoryCode: "anime",
     categoryStructure: "episodic",

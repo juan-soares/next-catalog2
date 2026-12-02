@@ -5,13 +5,13 @@ import { getMediaViewById } from "@/modules/media/services";
 export async function includeMediaImage(
   mediaId: string,
   file: File,
+  imageNumber: number,
 ): Promise<string | null> {
-  try {
-    const media = await getMediaViewById(mediaId);
+  const media = await getMediaViewById(mediaId);
 
-    return media?.url;
-  } catch (error) {
-    console.error("Erro ao salvar uma imagem:", error);
+  if (!media) {
     return null;
   }
+
+  return media.url;
 }
