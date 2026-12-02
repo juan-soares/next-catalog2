@@ -1,7 +1,7 @@
-import type { MediaFamilyCode } from "@/modules/media-family/types";
+import type { MediaCategoriesStructureCode } from "@/modules/media-category-structure/types";
 
 export type MediaCategoryInfo = {
   url: string;
   label: string;
-  familyCode: MediaFamilyCode;
+  structure: MediaCategoriesStructureCode;
 };

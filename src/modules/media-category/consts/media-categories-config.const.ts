@@ -7,60 +7,60 @@ export const MEDIA_CATEGORIES_CONFIG = {
   anime: {
     url: "/animes",
     label: "Animes",
-    familyCode: "episodic",
+    structure: "episodic",
   },
   serie: {
     url: "/series",
     label: "Séries",
-    familyCode: "episodic",
+    structure: "episodic",
   },
   cartoon: {
     url: "/desenhos-animados",
     label: "Desenhos Animados",
-    familyCode: "episodic",
+    structure: "episodic",
   },
 
   "animated-movie": {
     url: "/filmes-animados",
     label: "Filmes Animados",
-    familyCode: "movie",
+    structure: "movie",
   },
   "live-action-movie": {
     url: "/files-live-action",
     label: "Filmes Live-Action",
-    familyCode: "movie",
+    structure: "movie",
   },
   book: {
     url: "/livros",
     label: "Livros",
-    familyCode: "book",
+    structure: "book",
   },
 
   "video-game": {
     url: "/jogos-eletronicos",
     label: "Jogos Eletrônicos",
-    familyCode: "game",
+    structure: "game",
   },
   "board-game": {
     url: "/jogos-de-tabuleiro",
     label: "Jogos de Tabuleiro",
-    familyCode: "game",
+    structure: "game",
   },
 
   comic: {
     url: "/comics",
     label: "Comics",
-    familyCode: "volumes",
+    structure: "volume",
   },
   manga: {
     url: "/mangas",
     label: "Mangás",
-    familyCode: "volumes",
+    structure: "volume",
   },
 
   music: {
     url: "/musicas",
     label: "Músicas",
-    familyCode: "music",
+    structure: "music",
   },
 } satisfies Record<MediaCategoryCode, MediaCategoryInfo>;

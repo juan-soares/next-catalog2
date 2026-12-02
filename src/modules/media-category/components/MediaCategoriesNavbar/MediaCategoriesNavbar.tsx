@@ -1,17 +1,13 @@
 import Link from "next/link";
 
 import { MEDIA_CATEGORIES_INFO_LIST } from "@/modules/media-category/consts";
-import { MEDIA_FAMILY_CONFIG } from "@/modules/media-family/consts";
 
 export function MediaCategoriesNavbar() {
   return (
     <nav>
-      {MEDIA_CATEGORIES_INFO_LIST.sort().map(({ url, familyCode, label }) => {
-        const Icon = MEDIA_FAMILY_CONFIG[familyCode].icon;
-
+      {MEDIA_CATEGORIES_INFO_LIST.sort().map(({ url, label }) => {
         return (
           <Link key={url} href={url}>
-            <Icon />
             {label}
           </Link>
         );
