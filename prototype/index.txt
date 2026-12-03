@@ -1,5 +1,5 @@
+
 src/
-│
 ├── app/
 │   ├── (catalog)/
 │   │   ├── animes/
@@ -26,7 +26,6 @@ src/
 ├── modules/
 │   │
 │   ├── media/
-│   │   │
 │   │   ├── actions/
 │   │   │   ├── update-media.action.ts
 │   │   │   ├── delete-media.action.ts
@@ -101,163 +100,153 @@ src/
 │   │   │           ├── MediaFranchiseFields.tsx
 │   │   │           └── index.ts
 │   │   │
-│   │   └── structures/
-│   │       │
-│   │       ├── episodic/
-│   │       │   ├── actions/
-│   │       │   │   ├── create-episodic-media.action.ts
-│   │       │   │   └── index.ts
-│   │       │   ├── services/
-│   │       │   │   ├── create-episodic-media.service.ts
-│   │       │   │   └── index.ts
-│   │       │   ├── schemas/
-│   │       │   │   ├── create-episodic-media.schema.ts
-│   │       │   │   ├── episodic-details.schema.ts
-│   │       │   │   └── index.ts
-│   │       │   ├── components/
-│   │       │   │   └── EpisodicMediaForm/
-│   │       │   │       ├── EpisodicMediaForm.tsx
-│   │       │   │       └── index.ts
-│   │       │   ├── hooks/
-│   │       │   │   ├── use-episodic-media-form.ts
-│   │       │   │   └── index.ts
-│   │       │   ├── config/
-│   │       │   │   └── episodic-media.config.ts
-│   │       │   ├── types/
-│   │       │   │   ├── episodic-media.type.ts
-│   │       │   │   ├── episodic-details.type.ts
-│   │       │   │   └── index.ts
-│   │       │   │
-│   │       │   ├── seasons/
-│   │       │   │   ├── actions/
-│   │       │   │   │   ├── create-season.action.ts
-│   │       │   │   │   ├── update-season.action.ts
-│   │       │   │   │   ├── delete-season.action.ts
-│   │       │   │   │   └── index.ts
-│   │       │   │   ├── services/
-│   │       │   │   │   ├── create-season.service.ts
-│   │       │   │   │   ├── update-season.service.ts
-│   │       │   │   │   ├── delete-season.service.ts
-│   │       │   │   │   ├── get-seasons.service.ts
-│   │       │   │   │   └── index.ts
-│   │       │   │   ├── repositories/
-│   │       │   │   │   ├── create-season.repository.ts
-│   │       │   │   │   ├── update-season.repository.ts
-│   │       │   │   │   ├── delete-season.repository.ts
-│   │       │   │   │   ├── find-seasons.repository.ts
-│   │       │   │   │   └── index.ts
-│   │       │   │   ├── models/
-│   │       │   │   │   ├── season.model.ts
-│   │       │   │   │   └── index.ts
-│   │       │   │   ├── schemas/
-│   │       │   │   │   ├── season.schema.ts
-│   │       │   │   │   └── index.ts
-│   │       │   │   ├── components/
-│   │       │   │   │   ├── SeasonList/
-│   │       │   │   │   │   ├── SeasonList.tsx
-│   │       │   │   │   │   └── index.ts
-│   │       │   │   │   └── SeasonForm/
-│   │       │   │   │       ├── SeasonForm.tsx
-│   │       │   │   │       └── index.ts
-│   │       │   │   └── types/
-│   │       │   │       ├── season.type.ts
-│   │       │   │       └── index.ts
-│   │       │   │
-│   │       │   └── episodes/
-│   │       │       ├── actions/
-│   │       │       │   ├── create-episode.action.ts
-│   │       │       │   ├── update-episode.action.ts
-│   │       │       │   ├── delete-episode.action.ts
-│   │       │       │   └── index.ts
-│   │       │       ├── services/
-│   │       │       │   ├── create-episode.service.ts
-│   │       │       │   ├── update-episode.service.ts
-│   │       │       │   ├── delete-episode.service.ts
-│   │       │       │   ├── get-episodes.service.ts
-│   │       │       │   └── index.ts
-│   │       │       ├── repositories/
-│   │       │       │   ├── create-episode.repository.ts
-│   │       │       │   ├── update-episode.repository.ts
-│   │       │       │   ├── delete-episode.repository.ts
-│   │       │       │   ├── find-episodes.repository.ts
-│   │       │       │   └── index.ts
-│   │       │       ├── models/
-│   │       │       │   ├── episode.model.ts
-│   │       │       │   └── index.ts
-│   │       │       ├── schemas/
-│   │       │       │   ├── episode.schema.ts
-│   │       │       │   └── index.ts
-│   │       │       ├── components/
-│   │       │       │   ├── EpisodeList/
-│   │       │       │   │   ├── EpisodeList.tsx
-│   │       │       │   │   └── index.ts
-│   │       │       │   └── EpisodeForm/
-│   │       │       │       ├── EpisodeForm.tsx
-│   │       │       │       └── index.ts
-│   │       │       └── types/
-│   │       │           ├── episode.type.ts
-│   │       │           └── index.ts
-│   │       │
-│   │       ├── games/
-│   │       │   ├── actions/
-│   │       │   │   ├── create-game-media.action.ts
-│   │       │   │   └── index.ts
-│   │       │   ├── services/
-│   │       │   │   ├── create-game-media.service.ts
-│   │       │   │   └── index.ts
-│   │       │   ├── schemas/
-│   │       │   │   ├── create-game-media.schema.ts
-│   │       │   │   ├── game-details.schema.ts
-│   │       │   │   └── index.ts
-│   │       │   ├── components/
-│   │       │   │   └── GameMediaForm/
-│   │       │   │       ├── GameMediaForm.tsx
-│   │       │   │       └── index.ts
-│   │       │   ├── hooks/
-│   │       │   │   ├── use-game-media-form.ts
-│   │       │   │   └── index.ts
-│   │       │   ├── config/
-│   │       │   │   └── game-media.config.ts
-│   │       │   ├── types/
-│   │       │   │   ├── game-media.type.ts
-│   │       │   │   ├── game-details.type.ts
-│   │       │   │   └── index.ts
-│   │       │   └── index.ts
-│   │       │
-│   │       └── volumes/
-│   │           ├── actions/
-│   │           │   ├── create-volume-media.action.ts
-│   │           │   └── index.ts
-│   │           ├── services/
-│   │           │   ├── create-volume-media.service.ts
-│   │           │   └── index.ts
-│   │           ├── schemas/
-│   │           │   ├── create-volume-media.schema.ts
-│   │           │   ├── volume-details.schema.ts
-│   │           │   └── index.ts
-│   │           ├── components/
-│   │           │   └── VolumeMediaForm/
-│   │           │       ├── VolumeMediaForm.tsx
-│   │           │       └── index.ts
-│   │           ├── hooks/
-│   │           │   ├── use-volume-media-form.ts
-│   │           │   └── index.ts
-│   │           ├── config/
-│   │           │   └── volume-media.config.ts
-│   │           ├── types/
-│   │           │   ├── volume-media.type.ts
-│   │           │   ├── volume-details.type.ts
-│   │           │   └── index.ts
-│   │           └── index.ts
+│   │   ├── structures/
+│   │   │   ├── episodic/
+│   │   │   │   ├── actions/
+│   │   │   │   │   ├── create-episodic-media.action.ts
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── create-episodic-media.service.ts
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   ├── create-episodic-media.schema.ts
+│   │   │   │   │   ├── episodic-details.schema.ts
+│   │   │   │   │   └── index.ts
+│   │   │   ├── games/
+│   │   │   │   ├── actions/
+│   │   │   │   │   ├── create-game-media.action.ts
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── create-game-media.service.ts
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   ├── create-game-media.schema.ts
+│   │   │   │   │   ├── game-details.schema.ts
+│   │   │   │   │   └── index.ts
+│   │   │   ├── volumes/
+│   │   │   │   ├── actions/
+│   │   │   │   │   ├── create-volume-media.action.ts
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── services/
+│   │   │   │   │   ├── create-volume-media.service.ts
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── schemas/
+│   │   │   │   │   ├── create-volume-media.schema.ts
+│   │   │   │   │   ├── volume-details.schema.ts
+│   │   │   │   │   └── index.ts
 
-src/
-│
-├── modules/
-│   │
-│   ├── media/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── EpisodicMediaForm/
+│   │   │   │   │       ├── EpisodicMediaForm.tsx
+│   │   │   │   │       └── index.ts
+│   │   │   │   ├── hooks/
+│   │   │   │   │   ├── use-episodic-media-form.ts
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── config/
+│   │   │   │   │   └── episodic-media.config.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   ├── episodic-media.type.ts
+│   │   │   │   │   ├── episodic-details.type.ts
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── seasons/
+│   │   │   │   │   ├── actions/
+│   │   │   │   │   │   ├── create-season.action.ts
+│   │   │   │   │   │   ├── update-season.action.ts
+│   │   │   │   │   │   ├── delete-season.action.ts
+│   │   │   │   │   │   └── index.ts
+│   │   │   │   │   ├── services/
+│   │   │   │   │   │   ├── create-season.service.ts
+│   │   │   │   │   │   ├── update-season.service.ts
+│   │   │   │   │   │   ├── delete-season.service.ts
+│   │   │   │   │   │   ├── get-seasons.service.ts
+│   │   │   │   │   │   └── index.ts
+│   │   │   │   │   ├── repositories/
+│   │   │   │   │   │   ├── create-season.repository.ts
+│   │   │   │   │   │   ├── update-season.repository.ts
+│   │   │   │   │   │   ├── delete-season.repository.ts
+│   │   │   │   │   │   ├── find-seasons.repository.ts
+│   │   │   │   │   │   └── index.ts
+│   │   │   │   │   ├── models/
+│   │   │   │   │   │   ├── season.model.ts
+│   │   │   │   │   │   └── index.ts
+│   │   │   │   │   ├── schemas/
+│   │   │   │   │   │   ├── season.schema.ts
+│   │   │   │   │   │   └── index.ts
+│   │   │   │   │   ├── components/
+│   │   │   │   │   │   ├── SeasonList/
+│   │   │   │   │   │   │   ├── SeasonList.tsx
+│   │   │   │   │   │   │   └── index.ts
+│   │   │   │   │   │   └── SeasonForm/
+│   │   │   │   │   │       ├── SeasonForm.tsx
+│   │   │   │   │   │       └── index.ts
+│   │   │   │   │   └── types/
+│   │   │   │   │       ├── season.type.ts
+│   │   │   │   │       └── index.ts
+│   │   │   │   └── episodes/
+│   │   │   │       ├── actions/
+│   │   │   │       │   ├── create-episode.action.ts
+│   │   │   │       │   ├── update-episode.action.ts
+│   │   │   │       │   ├── delete-episode.action.ts
+│   │   │   │       │   └── index.ts
+│   │   │   │       ├── services/
+│   │   │   │       │   ├── create-episode.service.ts
+│   │   │   │       │   ├── update-episode.service.ts
+│   │   │   │       │   ├── delete-episode.service.ts
+│   │   │   │       │   ├── get-episodes.service.ts
+│   │   │   │       │   └── index.ts
+│   │   │   │       ├── repositories/
+│   │   │   │       │   ├── create-episode.repository.ts
+│   │   │   │       │   ├── update-episode.repository.ts
+│   │   │   │       │   ├── delete-episode.repository.ts
+│   │   │   │       │   ├── find-episodes.repository.ts
+│   │   │   │       │   └── index.ts
+│   │   │   │       ├── models/
+│   │   │   │       │   ├── episode.model.ts
+│   │   │   │       │   └── index.ts
+│   │   │   │       ├── schemas/
+│   │   │   │       │   ├── episode.schema.ts
+│   │   │   │       │   └── index.ts
+│   │   │   │       ├── components/
+│   │   │   │       │   ├── EpisodeList/
+│   │   │   │       │   │   ├── EpisodeList.tsx
+│   │   │   │       │   │   └── index.ts
+│   │   │   │       │   └── EpisodeForm/
+│   │   │   │       │       ├── EpisodeForm.tsx
+│   │   │   │       │       └── index.ts
+│   │   │   │       └── types/
+│   │   │   │           ├── episode.type.ts
+│   │   │   │           └── index.ts
+│   │   │
+│   │   │   ├── games/
+│   │   │   │   ├── components/
+│   │   │   │   │   └── GameMediaForm/
+│   │   │   │   │       ├── GameMediaForm.tsx
+│   │   │   │   │       └── index.ts
+│   │   │   │   ├── hooks/
+│   │   │   │   │   ├── use-game-media-form.ts
+│   │   │   │   │   └── index.ts
+│   │   │   │   ├── config/
+│   │   │   │   │   └── game-media.config.ts
+│   │   │   │   ├── types/
+│   │   │   │   │   ├── game-media.type.ts
+│   │   │   │   │   ├── game-details.type.ts
+│   │   │   │   │   └── index.ts
+│   │   │   └── volumes/
+│   │   │       ├── components/
+│   │   │       │   └── VolumeMediaForm/
+│   │   │       │       ├── VolumeMediaForm.tsx
+│   │   │       │       └── index.ts
+│   │   │       ├── hooks/
+│   │   │       │   ├── use-volume-media-form.ts
+│   │   │       │   └── index.ts
+│   │   │       ├── config/
+│   │   │       │   └── volume-media.config.ts
+│   │   │       ├── types/
+│   │   │       │   ├── volume-media.type.ts
+│   │   │       │   ├── volume-details.type.ts
+│   │   │       │   └── index.ts
 │   │   │
 │   │   └── features/
-│   │       │
 │   │       ├── gallery/
 │   │       │   ├── actions/
 │   │       │   │   ├── include-media-image.action.ts
@@ -287,76 +276,71 @@ src/
 │   │       │   │   ├── gallery.type.ts
 │   │       │   │   └── index.ts
 │   │       │   └── index.ts
-│   │       │
-│   │       ├── continuity/
-│   │       │   ├── components/
-│   │       │   ├── services/
-│   │       │   ├── schemas/
-│   │       │   ├── types/
-│   │       │   └── index.ts
-│   │       │
-│   │       ├── collections/
-│   │       │   ├── components/
-│   │       │   ├── services/
-│   │       │   ├── schemas/
-│   │       │   ├── types/
-│   │       │   └── index.ts
-│   │       │
-│   │       ├── franchise/
-│   │       │   ├── components/
-│   │       │   ├── services/
-│   │       │   ├── types/
-│   │       │   └── index.ts
-│   │       │
-│   │       └── tabs/
-│   │           ├── components/
-│   │           │   ├── MediaTabsNavbar/
-│   │           │   │   ├── MediaTabsNavbar.tsx
-│   │           │   │   └── index.ts
-│   │           │   ├── MediaTabContent/
-│   │           │   │   ├── MediaTabContent.tsx
-│   │           │   │   └── index.ts
-│   │           │   ├── MediaTabInfo/
-│   │           │   │   ├── MediaTabInfo.tsx
-│   │           │   │   └── index.ts
-│   │           │   ├── MediaTabGallery/
-│   │           │   │   ├── MediaTabGallery.tsx
-│   │           │   │   └── index.ts
-│   │           │   ├── MediaTabContinuity/
-│   │           │   │   ├── MediaTabContinuity.tsx
-│   │           │   │   └── index.ts
-│   │           │   ├── MediaTabSeasons/
-│   │           │   │   ├── MediaTabSeasons.tsx
-│   │           │   │   └── index.ts
-│   │           │   ├── MediaTabSpecials/
-│   │           │   │   ├── MediaTabSpecials.tsx
-│   │           │   │   └── index.ts
-│   │           │   ├── MediaTabOvas/
-│   │           │   │   ├── MediaTabOvas.tsx
-│   │           │   │   └── index.ts
-│   │           │   ├── MediaTabFiles/
-│   │           │   │   ├── MediaTabFiles.tsx
-│   │           │   │   └── index.ts
-│   │           │   ├── MediaTabFranchises/
-│   │           │   │   ├── MediaTabFranchises.tsx
-│   │           │   │   └── index.ts
-│   │           │   ├── MediaTabCollection/
-│   │           │   │   ├── MediaTabCollection.tsx
-│   │           │   │   └── index.ts
-│   │           │   ├── MediaUnitList/
-│   │           │   │   ├── MediaUnitList.tsx
-│   │           │   │   └── index.ts
-│   │           │   └── index.ts
-│   │           ├── config/
-│   │           │   ├── media-tabs.config.ts
-│   │           │   ├── media-tabs-by-structure.config.ts
-│   │           │   └── index.ts
-│   │           ├── types/
-│   │           │   ├── media-tab-code.type.ts
-│   │           │   ├── media-tab-info.type.ts
-│   │           │   └── index.ts
-│   │           └── index.ts
-│   │
+│       ├── continuity/
+│       │   ├── components/
+│       │   ├── services/
+│       │   ├── schemas/
+│       │   ├── types/
+│       │   └── index.ts
+│       ├── collections/
+│       │   ├── components/
+│       │   ├── services/
+│       │   ├── schemas/
+│       │   ├── types/
+│       │   └── index.ts
+│       ├── franchise/
+│       │   ├── components/
+│       │   ├── services/
+│       │   ├── types/
+│       │   └── index.ts
+│       └── tabs/
+│           ├── components/
+│           │   ├── MediaTabsNavbar/
+│           │   │   ├── MediaTabsNavbar.tsx
+│           │   │   └── index.ts
+│           │   ├── MediaTabContent/
+│           │   │   ├── MediaTabContent.tsx
+│           │   │   └── index.ts
+│           │   ├── MediaTabInfo/
+│           │   │   ├── MediaTabInfo.tsx
+│           │   │   └── index.ts
+│           │   ├── MediaTabGallery/
+│           │   │   ├── MediaTabGallery.tsx
+│           │   │   └── index.ts
+│           │   ├── MediaTabContinuity/
+│           │   │   ├── MediaTabContinuity.tsx
+│           │   │   └── index.ts
+│           │   ├── MediaTabSeasons/
+│           │   │   ├── MediaTabSeasons.tsx
+│           │   │   └── index.ts
+│           │   ├── MediaTabSpecials/
+│           │   │   ├── MediaTabSpecials.tsx
+│           │   │   └── index.ts
+│           │   ├── MediaTabOvas/
+│           │   │   ├── MediaTabOvas.tsx
+│           │   │   └── index.ts
+│           │   ├── MediaTabFiles/
+│           │   │   ├── MediaTabFiles.tsx
+│           │   │   └── index.ts
+│           │   ├── MediaTabFranchises/
+│           │   │   ├── MediaTabFranchises.tsx
+│           │   │   └── index.ts
+│           │   ├── MediaTabCollection/
+│           │   │   ├── MediaTabCollection.tsx
+│           │   │   └── index.ts
+│           │   ├── MediaUnitList/
+│           │   │   ├── MediaUnitList.tsx
+│           │   │   └── index.ts
+│           │   ├── config/
+│           │   │   ├── media-tabs.config.ts
+│           │   │   ├── media-tabs-by-structure.config.ts
+│           │   │   └── index.ts
+│           │   ├── types/
+│           │   │   ├── media-tab-code.type.ts
+│           │   │   ├── media-tab-info.type.ts
+│           │   │   └── index.ts
+│           │   └── index.ts
+
 │   ├── media-category/
 │   │   ├── components/
 │   │   │   ├── MediaCategoriesNavbar/
@@ -417,7 +401,7 @@ src/
 │       ├── types/
 │       │   └── index.ts
 │       └── index.ts
-│
+
 ├── infrastructure/
 │   └── database/
 │       └── mongoose/
