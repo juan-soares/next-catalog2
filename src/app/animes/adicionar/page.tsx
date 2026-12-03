@@ -3,7 +3,7 @@ import type {
   MediaViewAttributes,
   MediaViewFranchise,
 } from "@/modules/media/types";
-import { CreateMediaForm } from "@/modules/media/components";
+import { CreateEpisodicMediaForm } from "@/modules/media-category-structure/components";
 
 export default async function AddAnimePage() {
   const attributes: MediaViewAttributes = {
@@ -19,7 +19,8 @@ export default async function AddAnimePage() {
     <div>
       <h1>Adicionar Anime</h1>
 
-      <CreateMediaForm
+      <CreateEpisodicMediaForm
+        categoryCode="anime"
         attributes={attributes}
         medias={medias}
         franchises={franchises}
