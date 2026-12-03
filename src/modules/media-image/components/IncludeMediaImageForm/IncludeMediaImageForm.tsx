@@ -1,20 +1,16 @@
 "use client";
 
-import type { ActionResponse } from "@/shared/types";
 import { FeedbackModal } from "@/shared/components";
-import { useIncludeMediaImage } from "@/modules/media-image/hooks";
+import { useFormFeedbackModal } from "@/shared/hooks";
+import { includeMediaImageAction } from "@/modules/media-image/actions";
 
 type Props = {
   mediaId: string;
 };
 
-const initialFormState: ActionResponse = {
-  status: "",
-};
-
 export function IncludeMediaImageForm({ mediaId }: Props) {
   const { formAction, isPending, state, isModalOpen, handleClose } =
-    useIncludeMediaImage(initialFormState);
+    useFormFeedbackModal(includeMediaImageAction);
 
   return (
     <form action={formAction}>

@@ -3,13 +3,21 @@
 import { useRouter } from "next/navigation";
 import { useActionState, useState } from "react";
 import type { ActionResponse } from "@/shared/types";
-import { includeMediaImageAction } from "@/modules/media-image/actions";
 
-export function useIncludeMediaImage(initialFormState: ActionResponse) {
+export function useFormFeedbackModal(
+  action: (
+    _prevState: ActionResponse,
+    formData: FormData,
+  ) => Promise<ActionResponse>,
+) {
   const router = useRouter();
 
+  const initialFormState: ActionResponse = {
+    status: "",
+  };
+
   const [state, formAction, isPending] = useActionState(
-    includeMediaImageAction,
+    action,
     initialFormState,
   );
 

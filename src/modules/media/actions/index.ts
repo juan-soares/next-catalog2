@@ -1,3 +1,2 @@
-import "server-only";
-
+export * from "./create-media.action";
 export * from "./delete-media.action";

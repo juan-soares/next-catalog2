@@ -1,6 +1,5 @@
 "use server";
 
-import { revalidatePath } from "next/cache";
 import type { ActionResponse } from "@/shared/types";
 import { includeMediaImageSchema } from "@/modules/media-image/schemas";
 import { includeMediaImage } from "@/modules/media-image/services";
@@ -32,8 +31,6 @@ export async function includeMediaImageAction(
         message: includeMediaImageResponse.message,
       };
     }
-
-    revalidatePath(`/midias/${mediaId}`);
 
     return {
       status: "success",
