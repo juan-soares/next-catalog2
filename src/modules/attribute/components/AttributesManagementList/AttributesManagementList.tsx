@@ -1,26 +1,22 @@
-import { redirect } from "next/navigation";
 import Link from "next/link";
 import { Pencil, Trash2Icon } from "lucide-react";
-import type { AttributeTypeCode } from "@/modules/attribute/types";
-import { getAttributesByType } from "@/modules/attribute/services";
+import type { AttributeView } from "@/modules/attribute/types";
 
 type Props = {
-  type: AttributeTypeCode;
+  records: AttributeView[];
 };
 
-export async function AttributeTypeManagementList({ type }: Props) {
-  const response = await getAttributesByType(type);
-
-  if (!response.ok) {
-    redirect("/error");
+export function AttributesManagementList({ records }: Props) {
+  if (!records.length) {
+    return (
+      <div>
+        <p>Sem registros.</p>
+      </div>
+    );
   }
-
-  const records = response.data;
 
   return (
     <div>
-      {!records.length && <p>Sem registros.</p>}
-
       <ul>
         {records.map(({ id, label, description }) => (
           <li key={id}>

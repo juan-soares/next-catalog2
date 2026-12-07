@@ -1,1 +1,1 @@
-export * from "./AttributeTypeManagement";
+export * from "./AttributesManagementByType";

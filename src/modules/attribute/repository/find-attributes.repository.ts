@@ -1,20 +1,17 @@
-"use server";
+import "server-only";
 
 import { connectToMongoDB } from "@/shared/libs/mongoose";
 import type {
   AttributeDoc,
-  AttributeView,
   FindAttributeDocProps,
 } from "@/modules/attribute/types";
 import { AttributeModel } from "@/modules/attribute/models";
-import { mapAttributeDocToAttributeView } from "@/modules/attribute/mappers";
 
 export async function findAttributes({
   fields,
-}: FindAttributeDocProps): Promise<AttributeView[]> {
+  sortBy = { label: 1 },
+}: FindAttributeDocProps): Promise<AttributeDoc[]> {
   await connectToMongoDB();
 
-  const docs = await AttributeModel.find({ fields }).lean<AttributeDoc[]>();
-
-  return docs.map(mapAttributeDocToAttributeView);
+  return AttributeModel.find({ fields }).sort(sortBy).lean<AttributeDoc[]>();
 }

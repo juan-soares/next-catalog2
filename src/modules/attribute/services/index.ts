@@ -1,1 +1,1 @@
-export * from "./get-attributes-by-type.service";
+export * from "./get-attribute-list-view.service";
