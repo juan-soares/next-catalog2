@@ -10,23 +10,19 @@ export default async function AttributesPage() {
     redirect("/error");
   }
 
-  const attributes = response.data;
+  const attributesByType = Object.groupBy(response.data, ({ type }) => type);
 
   return (
     <div>
       <h1>Atributos</h1>
 
-      {ATTRIBUTE_TYPES_CODE_LIST.map((code) => {
-        const records = attributes.filter(({ type }) => type === code);
-
-        return (
-          <AttributesManagementByType
-            key={code}
-            type={code}
-            records={records}
-          />
-        );
-      })}
+      {ATTRIBUTE_TYPES_CODE_LIST.map((code) => (
+        <AttributesManagementByType
+          key={code}
+          type={code}
+          records={attributesByType[code] ?? []}
+        />
+      ))}
     </div>
   );
 }

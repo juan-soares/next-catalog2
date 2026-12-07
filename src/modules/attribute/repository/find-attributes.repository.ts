@@ -8,10 +8,16 @@ import type {
 import { AttributeModel } from "@/modules/attribute/models";
 
 export async function findAttributes({
-  fields,
+  filters,
   sortBy = { label: 1 },
 }: FindAttributeDocProps): Promise<AttributeDoc[]> {
   await connectToMongoDB();
 
-  return AttributeModel.find({ fields }).sort(sortBy).lean<AttributeDoc[]>();
+  return AttributeModel.find({ filters })
+    .collation({
+      locale: "pt",
+      strength: 1,
+    })
+    .sort(sortBy)
+    .lean<AttributeDoc[]>();
 }

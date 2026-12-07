@@ -5,7 +5,7 @@ export type FindAttributeDocProps = {
   sortBy?: {
     label?: 1 | -1;
   };
-  fields?: {
+  filters?: {
     _id?: AttributeDoc["_id"];
     type?: AttributeDoc["type"];
   };

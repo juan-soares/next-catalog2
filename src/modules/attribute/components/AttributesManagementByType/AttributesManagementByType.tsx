@@ -43,7 +43,7 @@ export function AttributesManagementByType({ type, records }: Props) {
         <main>
           <div>
             <input type="search" placeholder="Pesquisar..." />
-            <Link href={`/atributos/novo?type=${type}`}>
+            <Link href={`/atributos/adicionar?type=${type}`}>
               <PlusCircleIcon />
               <span>Novo {singularTitle}</span>
             </Link>
