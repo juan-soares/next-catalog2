@@ -18,7 +18,9 @@ export async function createAttributeAction(
     if (!zodResponse.success) {
       return {
         status: "error",
-        message: "Erro na validação do formulário",
+        message: `Erro ao validar o formulário: ${zodResponse.error.issues
+          .map((issue) => issue.message)
+          .join(" ")}`,
       };
     }
 

@@ -1,6 +1,8 @@
 import Link from "next/link";
-import { Pencil, Trash2Icon } from "lucide-react";
+import { Pencil } from "lucide-react";
 import type { AttributeView } from "@/modules/attribute/types";
+import { FormDeleteBtn } from "@/shared/components";
+import { deleteAttributeAction } from "@/modules/attribute/actions";
 
 type Props = {
   records: AttributeView[];
@@ -30,9 +32,7 @@ export function AttributesManagementList({ records }: Props) {
                 <Pencil />
               </Link>
 
-              <button>
-                <Trash2Icon />
-              </button>
+              <FormDeleteBtn id={id} deleteAction={deleteAttributeAction} />
             </div>
           </li>
         ))}
