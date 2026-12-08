@@ -1,11 +1,12 @@
 import { z } from "zod";
 
-export const addFranchiseSchema = z.object({
+export const createFranchiseSchema = z.object({
   title: z.string().trim().min(1, "O título é obrigatório."),
   parentFranchiseId: z
     .string()
     .trim()
-    .regex(/^[a-f\d]{24}$/i, "ID inválido."),
+    .regex(/^[a-f\d]{24}$/i, "ID inválido.")
+    .nullable(),
   logo: z
     .file({
       error: "A imagem é obrigatória.",

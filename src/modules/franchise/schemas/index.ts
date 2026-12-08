@@ -1,1 +1,1 @@
-export * from "./add-franchise-schema";
+export * from "./create-franchise-schema";

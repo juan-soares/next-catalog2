@@ -2,10 +2,11 @@
 
 import { FeedbackModal } from "@/shared/components";
 import { useFormFeedbackModal } from "@/shared/hooks";
+import { createFranchiseAction } from "@/modules/franchise/actions";
 
-export function AddFranchiseForm() {
+export function CreateFranchiseForm() {
   const { isPending, isModalOpen, handleClose, state, formAction } =
-    useFormFeedbackModal();
+    useFormFeedbackModal(createFranchiseAction);
 
   return (
     <>
