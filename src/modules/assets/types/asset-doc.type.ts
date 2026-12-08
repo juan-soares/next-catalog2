@@ -1,9 +1,4 @@
-import { Types } from "mongoose";
+import { HydratedDocument } from "mongoose";
+import type { AssetData } from "@/modules/assets/types";
 
-export type AssetDoc = {
-  _id: Types.ObjectId;
-  fileName: string;
-  size: number;
-  url: string;
-  mimeType: string;
-};
+export type AssetDoc = HydratedDocument<AssetData>;

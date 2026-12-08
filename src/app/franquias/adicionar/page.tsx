@@ -1,11 +1,21 @@
-import { AddFranchiseForm } from "@/modules/franchise/components";
+import { CreateFranchiseForm } from "@/modules/franchise/components";
+import { getAllFranchisesView } from "@/modules/franchise/services";
+import { redirect } from "next/navigation";
 
-export default function AddFranchisePage() {
+export default async function AddFranchisePage() {
+  const response = await getAllFranchisesView();
+
+  if (!response.ok) {
+    redirect("/error");
+  }
+
+  const list = response.data;
+
   return (
     <div>
       <h1>Adicionar Franquia</h1>
 
-      <AddFranchiseForm />
+      <CreateFranchiseForm franchises={list} />
     </div>
   );
 }

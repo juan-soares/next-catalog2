@@ -3,8 +3,13 @@
 import { FeedbackModal } from "@/shared/components";
 import { useFormFeedbackModal } from "@/shared/hooks";
 import { createFranchiseAction } from "@/modules/franchise/actions";
+import type { FranchiseView } from "@/modules/franchise/types";
 
-export function CreateFranchiseForm() {
+type Props = {
+  franchises: FranchiseView[];
+};
+
+export function CreateFranchiseForm({ franchises }: Props) {
   const { isPending, isModalOpen, handleClose, state, formAction } =
     useFormFeedbackModal(createFranchiseAction);
 
@@ -23,6 +28,12 @@ export function CreateFranchiseForm() {
             Franquia Pai:
             <select name="parentFranchiseId" defaultValue="">
               <option value="">Selecione...</option>
+
+              {franchises.map(({ id, title }) => (
+                <option key={id} value={id}>
+                  {title}
+                </option>
+              ))}
             </select>
           </label>
         </div>

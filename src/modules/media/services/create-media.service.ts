@@ -3,7 +3,7 @@
 import type { ServiceResponse } from "@/shared/types";
 import type { MediaView, CreateMediaInput } from "@/modules/media/types";
 import type { Asset } from "@/modules/assets/types";
-import { slugfy } from "@/shared/utils";
+import { generateCustomSlug } from "@/shared/utils";
 import { mediaRepository } from "@/modules/media/repository";
 import { MEDIA_CATEGORIES_CONFIG } from "@/modules/media-category/consts";
 import { storageAsset } from "@/modules/assets/services";
@@ -11,7 +11,7 @@ import { storageAsset } from "@/modules/assets/services";
 export async function createMedia(
   mediaInput: CreateMediaInput,
 ): Promise<ServiceResponse<MediaView>> {
-  const slug = slugfy(mediaInput.title);
+  const slug = generateCustomSlug(mediaInput.title);
   const { url: categoryUrl, structure: categoryStructure } =
     MEDIA_CATEGORIES_CONFIG[mediaInput.categoryCode];
   const releaseDate = new Date(`${mediaInput.releaseDate}T00:00:00.000Z`);

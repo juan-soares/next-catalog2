@@ -1,4 +1,4 @@
 import { z } from "zod";
-import { addFranchiseSchema } from "@/modules/franchise/schemas";
+import { createFranchiseSchema } from "@/modules/franchise/schemas";
 
-export type FranchiseInput = z.infer<typeof addFranchiseSchema>;
+export type FranchiseInput = z.infer<typeof createFranchiseSchema>;

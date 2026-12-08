@@ -1,4 +1,5 @@
 /*Mongo*/
+export type * from "./asset-data.type";
 export type * from "./asset-doc.type";
 
 /*View*/

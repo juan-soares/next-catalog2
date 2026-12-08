@@ -1,5 +1,11 @@
 import "server-only";
 
+import { mkdir, writeFile } from "node:fs/promises";
+import path from "node:path";
+import type { AssetData } from "@/modules/assets/types";
+import type { ServiceResponse } from "@/shared/types";
+import { getExtensionFromMime } from "@/modules/assets/services";
+
 type Props = {
   file: File;
   identifier: "medias" | "franchises";
@@ -7,18 +13,12 @@ type Props = {
   fileName: string;
 };
 
-import { mkdir, writeFile } from "node:fs/promises";
-import path from "node:path";
-import type { Asset } from "@/modules/assets/types";
-import type { ServiceResponse } from "@/shared/types";
-import { getExtensionFromMime } from "@/modules/assets/services";
-
 export async function storageAsset({
   file,
   identifier,
   parentSlug,
   fileName,
-}: Props): Promise<ServiceResponse<Asset>> {
+}: Props): Promise<ServiceResponse<AssetData>> {
   if (!file || file.size === 0) {
     return {
       ok: false,

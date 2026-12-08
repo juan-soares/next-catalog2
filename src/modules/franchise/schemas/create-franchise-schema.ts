@@ -6,7 +6,8 @@ export const createFranchiseSchema = z.object({
     .string()
     .trim()
     .regex(/^[a-f\d]{24}$/i, "ID inválido.")
-    .nullable(),
+    .or(z.literal(""))
+    .transform((value) => value || null),
   logo: z
     .file({
       error: "A imagem é obrigatória.",

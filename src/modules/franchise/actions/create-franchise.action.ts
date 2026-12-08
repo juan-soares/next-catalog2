@@ -24,16 +24,16 @@ export async function createFranchiseAction(
       };
     }
 
-    const addFranchiseResponse = await createFranchise(zodResponse.data);
+    const result = await createFranchise(zodResponse.data);
 
-    if (!addFranchiseResponse.ok) {
+    if (!result.ok) {
       return {
         status: "error",
-        message: addFranchiseResponse.message,
+        message: result.message,
       };
     }
 
-    const { url } = addFranchiseResponse.data;
+    const { url } = result.data;
 
     return {
       status: "success",
