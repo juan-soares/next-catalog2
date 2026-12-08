@@ -3,7 +3,7 @@ import Link from "next/link";
 import type { FranchiseView } from "@/modules/franchise/types";
 
 type Props = FranchiseView & {
-  showTitle: boolean;
+  showTitle?: boolean;
 };
 
 export function FranchiseCard({ showTitle = false, url, logo, title }: Props) {

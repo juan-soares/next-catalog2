@@ -1,9 +1,10 @@
-import type { ImageView } from "@/shared/types";
+import type { AssetImageView } from "@/modules/assets/types";
 
 export type FranchiseView = {
   id: string;
   slug: string;
   url: string;
   title: string;
-  logo: ImageView;
+  logo: AssetImageView;
+  parent: Pick<FranchiseView, "title" | "url"> | null;
 };

@@ -5,6 +5,7 @@ export type FindFranchiseDocProps = {
   sortBy?: { label?: 1 | -1 };
   filters?: {
     _id?: FranchiseDoc["_id"];
+    slug?: FranchiseDoc["slug"];
     parentFranchiseId?: FranchiseDoc["parentFranchiseId"];
   };
 };

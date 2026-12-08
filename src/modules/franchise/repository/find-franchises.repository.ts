@@ -1,7 +1,7 @@
 import "server-only";
 import type {
   FindFranchiseDocProps,
-  FranchiseDoc,
+  FranchisePopulatedDoc,
 } from "@/modules/franchise/types";
 import { connectToMongoDB } from "@/shared/libs/mongoose";
 import { FranchiseModel } from "@/modules/franchise/models";
@@ -9,8 +9,11 @@ import { FranchiseModel } from "@/modules/franchise/models";
 export async function findFranchises({
   filters,
   sortBy = { label: 1 },
-}: FindFranchiseDocProps): Promise<FranchiseDoc[]> {
+}: FindFranchiseDocProps): Promise<FranchisePopulatedDoc[]> {
   await connectToMongoDB();
 
-  return FranchiseModel.find(filters).sort(sortBy).lean<FranchiseDoc[]>();
+  return FranchiseModel.find(filters)
+    .sort(sortBy)
+    .populate("parentFranchiseId")
+    .lean<FranchisePopulatedDoc[]>();
 }

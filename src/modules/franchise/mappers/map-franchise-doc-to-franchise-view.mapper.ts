@@ -1,8 +1,18 @@
-import type { FranchiseDoc, FranchiseView } from "@/modules/franchise/types";
+import type {
+  FranchisePopulatedDoc,
+  FranchiseView,
+} from "@/modules/franchise/types";
 
 export function mapFranchiseDocToFranchiseView(
-  doc: FranchiseDoc,
+  doc: FranchisePopulatedDoc,
 ): FranchiseView {
+  const parent: FranchiseView["parent"] = doc.parentFranchiseId
+    ? {
+        title: doc.parentFranchiseId.title,
+        url: doc.parentFranchiseId.url,
+      }
+    : null;
+
   return {
     id: doc._id.toString(),
     slug: doc.slug,
@@ -12,5 +22,6 @@ export function mapFranchiseDocToFranchiseView(
       alt: `Logotipo da franquia ${doc.title}.`,
       src: doc.logo.url,
     },
+    parent,
   };
 }
