@@ -1,6 +1,9 @@
-import { InferSchemaType, Types } from "mongoose";
-import { AssetSchema } from "@/modules/assets/models";
+import { Types } from "mongoose";
 
-export type AssetDoc = InferSchemaType<typeof AssetSchema> & {
+export type AssetDoc = {
   _id: Types.ObjectId;
+  fileName: string;
+  size: number;
+  url: string;
+  mimeType: string;
 };

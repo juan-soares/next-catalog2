@@ -1,4 +1,4 @@
-"use server";
+import "server-only";
 
 type Props = {
   file: File;

@@ -1,1 +1,3 @@
-export * from "./FranchiseLogo";
+export * from "./FranchiseCard";
+export * from "./FranchiseList";
+export * from "./AddFranchiseForm";

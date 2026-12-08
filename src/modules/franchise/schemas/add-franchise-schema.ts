@@ -1,0 +1,16 @@
+import { z } from "zod";
+
+export const addFranchiseSchema = z.object({
+  title: z.string().trim().min(1, "O título é obrigatório."),
+  parentFranchiseId: z
+    .string()
+    .trim()
+    .regex(/^[a-f\d]{24}$/i, "ID inválido."),
+  logo: z
+    .file({
+      error: "A imagem é obrigatória.",
+    })
+    .mime("image/png", "A imagem deve estar no formato PNG.")
+    .min(1, "A imagem não pode estar vazia.")
+    .max(5 * 1024 * 1024, "A imagem deve ter no máximo 5 MB."),
+});

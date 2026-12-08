@@ -3,7 +3,7 @@ export type * from "./attribute-type-code.type";
 export type * from "./attribute-type.type";
 
 /*Attribute*/
-export type * from "./attribute-type";
+export type * from "./attribute.type";
 export type * from "./attribute-view.type";
 export type * from "./attribute-input.type";
 
