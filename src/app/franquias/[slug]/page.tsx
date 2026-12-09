@@ -22,7 +22,7 @@ export default async function FranchisePage({ params }: Props) {
     notFound();
   }
 
-  const { id, logo, title, parent } = response.data;
+  const { id, logo, banner, title, parent } = response.data;
 
   const response2 = await getFranchiseChildren(id);
 
@@ -35,25 +35,29 @@ export default async function FranchisePage({ params }: Props) {
   return (
     <div>
       <header>
-        <Image alt={logo.alt} src={logo.src} width={60} height={60} />
+        <Image src={banner.src} alt={banner.alt} width={100} height={100} />
 
         <div>
+          <Image alt={logo.alt} src={logo.src} width={60} height={60} />
+
           <div>
-            <h1>{title}</h1>
-
             <div>
-              <FormEditBtn url="/franquias" id={id} />
-              <FormDeleteBtn id={id} deleteAction={deleteFranchiseAction} />
-            </div>
-          </div>
+              <h1>{title}</h1>
 
-          {parent ? (
-            <p>
-              Subfranquia de <Link href={parent.url}>{parent.title}</Link>
-            </p>
-          ) : (
-            <p>Franquia principal</p>
-          )}
+              <div>
+                <FormEditBtn url="/franquias" id={id} />
+                <FormDeleteBtn id={id} deleteAction={deleteFranchiseAction} />
+              </div>
+            </div>
+
+            {parent ? (
+              <p>
+                Subfranquia de <Link href={parent.url}>{parent.title}</Link>
+              </p>
+            ) : (
+              <p>Franquia principal</p>
+            )}
+          </div>
         </div>
       </header>
 
