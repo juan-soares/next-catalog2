@@ -15,7 +15,7 @@ export type MediaViewBase = {
   translatedTitle: string;
   release: {
     year: number;
-    date: Date;
+    date: string;
   };
   synopsis: string;
 
