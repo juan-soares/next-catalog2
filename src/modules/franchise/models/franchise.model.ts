@@ -24,6 +24,11 @@ const franchiseSchema = new Schema<FranchiseDoc>(
       trim: true,
     },
 
+    banner: {
+      type: assetSchema,
+      required: true,
+    },
+
     logo: {
       type: assetSchema,
       required: true,

@@ -45,6 +45,13 @@ export function CreateFranchiseForm({ franchises }: Props) {
           </label>
         </div>
 
+        <div>
+          <label>
+            Banner:
+            <input type="file" name="banner" accept="image/**" required />
+          </label>
+        </div>
+
         <button type="submit" disabled={isPending}>
           {isPending ? "Enviando..." : "Enviar"}
         </button>

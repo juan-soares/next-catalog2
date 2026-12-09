@@ -5,6 +5,7 @@ export type FranchiseView = {
   slug: string;
   url: string;
   title: string;
+  banner: AssetImageView;
   logo: AssetImageView;
   parent: Pick<FranchiseView, "title" | "url"> | null;
 };

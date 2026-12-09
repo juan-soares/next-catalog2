@@ -16,17 +16,31 @@ export async function createFranchise(
   const slug = generateCustomSlug(input.title);
   const url = `/franquias/${slug}`;
 
-  const assetResponse = await storageAsset({
+  const logoResponse = await storageAsset({
     file: input.logo,
     identifier: "franchises",
     parentSlug: slug,
     fileName: "logo",
   });
 
-  if (!assetResponse.ok) {
+  if (!logoResponse.ok) {
     return {
       ok: false,
-      message: assetResponse.message,
+      message: logoResponse.message,
+    };
+  }
+
+  const bannerResponse = await storageAsset({
+    file: input.banner,
+    identifier: "franchises",
+    parentSlug: slug,
+    fileName: "banner",
+  });
+
+  if (!bannerResponse.ok) {
+    return {
+      ok: false,
+      message: bannerResponse.message,
     };
   }
 
@@ -34,7 +48,8 @@ export async function createFranchise(
     title: input.title,
     slug,
     url,
-    logo: assetResponse.data,
+    banner: bannerResponse.data,
+    logo: logoResponse.data,
     parentFranchiseId: input.parentFranchiseId || null,
   };
   const doc = await franchiseRepository.createOne(data);

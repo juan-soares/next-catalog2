@@ -18,6 +18,10 @@ export function mapFranchiseDocToFranchiseView(
     slug: doc.slug,
     url: doc.url,
     title: doc.title,
+    banner: {
+      alt: `Banner da franquia ${doc.title}.`,
+      src: doc.banner.url,
+    },
     logo: {
       alt: `Logotipo da franquia ${doc.title}.`,
       src: doc.logo.url,

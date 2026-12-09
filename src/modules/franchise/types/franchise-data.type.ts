@@ -4,6 +4,7 @@ export type FranchiseData = {
   slug: string;
   url: string;
   title: string;
+  banner: AssetData;
   logo: AssetData;
   parentFranchiseId: string | null;
 };

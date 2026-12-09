@@ -13,6 +13,7 @@ export async function createFranchiseAction(
       title: formData.get("title"),
       parentFranchiseId: formData.get("parentFranchiseId"),
       logo: formData.get("logo"),
+      banner: formData.get("banner"),
     });
 
     if (!zodResponse.success) {
