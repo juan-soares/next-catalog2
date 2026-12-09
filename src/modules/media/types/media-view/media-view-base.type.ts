@@ -1,30 +1,38 @@
-import type {
-  MediaViewAttributes,
-  MediaViewContinuity,
-  MediaViewFile,
-  MediaViewFranchise,
-  MediaViewGalleryItem,
-  MediaViewInfo,
-  MediaViewStatus,
-} from "@/modules/media/types/media-view";
+import type { AssetImageView, AssetVideoView } from "@/modules/assets/types";
+import type { AttributeView } from "@/modules/attribute/types";
+import type { FranchiseView } from "@/modules/franchise/types";
+import type { CategoryCode } from "@/modules/media/modules/category/types";
 
 export type MediaViewBase = {
   id: string;
+  category: CategoryCode;
+  structure: string;
+
   slug: string;
   url: string;
 
-  info: MediaViewInfo;
-  attributes: MediaViewAttributes;
+  title: string;
+  translatedTitle: string;
+  release: {
+    year: number;
+    date: Date;
+  };
+  synopsis: string;
 
-  //characters: MediaCharacter[];
-  continuity: MediaViewContinuity;
-  gallery: MediaViewGalleryItem[];
-  files: MediaViewFile[];
+  cover: AssetImageView;
+  trailer: AssetVideoView | null;
 
-  franchises: {
-    main: MediaViewFranchise | null;
-    subs: MediaViewFranchise[];
+  attributes: {
+    languages: AttributeView[];
+    universes: AttributeView[];
+    genres: AttributeView[];
+    themes: AttributeView[];
   };
 
-  status: MediaViewStatus;
+  gallery: AssetImageView[];
+
+  franchises: {
+    main: FranchiseView;
+    subs: FranchiseView[];
+  };
 };

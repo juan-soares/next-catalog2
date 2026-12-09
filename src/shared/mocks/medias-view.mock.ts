@@ -1,4 +1,4 @@
-import type { MediaView } from "@/modules/media/types";
+import type { MediaView } from "@/modules/[old]/media/types";
 
 export const MEDIA_VIEW_MOCK: MediaView[] = [
   {

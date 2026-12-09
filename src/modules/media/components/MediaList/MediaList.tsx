@@ -1,4 +1,4 @@
-import type { MediaViewBase } from "@/modules/media/types";
+import type { MediaViewBase } from "@/modules/media/types/media-view";
 import { MediaCard } from "@/modules/media/components";
 
 type Props = {
@@ -19,7 +19,7 @@ export function MediaList({ medias }: Props) {
       <ul>
         {medias.map((media) => (
           <li key={media.id}>
-            <MediaCard {...media.info} url={media.url} />
+            <MediaCard {...media} />
           </li>
         ))}
       </ul>

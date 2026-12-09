@@ -1,9 +1,11 @@
-import { MediaCategoriesNavbar } from "@/modules/media-category/components";
+import { CategoriesNavbar } from "@/modules/media/modules/category/components";
+import { Logo } from "@/shared/components/Logo";
 
 export function Header() {
   return (
     <header>
-      <MediaCategoriesNavbar />
+      <Logo />
+      <CategoriesNavbar />
     </header>
   );
 }
