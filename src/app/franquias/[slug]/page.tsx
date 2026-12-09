@@ -1,5 +1,6 @@
 import {
   FranchiseHeader,
+  RelatedMedias,
   SubfranchiseList,
 } from "@/modules/franchise/components";
 import {
@@ -35,6 +36,7 @@ export default async function FranchisePage({ params }: Props) {
     <div>
       <FranchiseHeader {...franchise} />
       <SubfranchiseList subfranchises={children} />
+      <RelatedMedias />
     </div>
   );
 }
