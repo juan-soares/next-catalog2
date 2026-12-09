@@ -1,8 +1,10 @@
+import { deleteFranchiseAction } from "@/modules/franchise/actions";
 import { FranchiseCard } from "@/modules/franchise/components";
 import {
   getFranchiseBySlug,
   getFranchiseChildren,
 } from "@/modules/franchise/services";
+import { FormDeleteBtn, FormEditBtn } from "@/shared/components";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
@@ -36,7 +38,14 @@ export default async function FranchisePage({ params }: Props) {
         <Image alt={logo.alt} src={logo.src} width={60} height={60} />
 
         <div>
-          <h1>{title}</h1>
+          <div>
+            <h1>{title}</h1>
+
+            <div>
+              <FormEditBtn url="/franquias" id={id} />
+              <FormDeleteBtn id={id} deleteAction={deleteFranchiseAction} />
+            </div>
+          </div>
 
           {parent ? (
             <p>
