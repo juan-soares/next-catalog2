@@ -1,30 +1,11 @@
-import type {
-  MediaView,
-  MediaViewAttributes,
-  MediaViewFranchise,
-} from "@/modules/[old]/media/types";
-import { CreateEpisodicMediaForm } from "@/modules/media-category-structure/components";
+import { CreateGameStructureForm } from "@/modules/media/modules/structure/components";
 
-export default async function AddAnimePage() {
-  const attributes: MediaViewAttributes = {
-    languages: [],
-    genres: [],
-    universes: [],
-    themes: [],
-  };
-  const medias: MediaView[] = [];
-  const franchises: MediaViewFranchise[] = [];
-
+export default async function AddBoardGamePage() {
   return (
     <div>
-      <h1>Adicionar Anime</h1>
+      <h1>Adicionar Jogo de Tabuleiro</h1>
 
-      <CreateEpisodicMediaForm
-        categoryCode="anime"
-        attributes={attributes}
-        medias={medias}
-        franchises={franchises}
-      />
+      <CreateGameStructureForm category="board-game" />
     </div>
   );
 }

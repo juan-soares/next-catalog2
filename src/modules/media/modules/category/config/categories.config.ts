@@ -1,4 +1,7 @@
-import type { CategoryCode, Category } from "@/modules/media/modules/category/types";
+import type {
+  CategoryCode,
+  Category,
+} from "@/modules/media/modules/category/types";
 
 export const CATEGORIES_CONFIG = {
   "board-game": {
