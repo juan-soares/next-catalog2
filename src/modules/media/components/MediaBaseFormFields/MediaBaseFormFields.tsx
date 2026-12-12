@@ -1,32 +1,31 @@
+import { redirect } from "next/navigation";
+
 import type { MediaViewBase } from "@/modules/media/types/media-view";
+import type { StructureCode } from "@/modules/media/modules/structure/types";
 import type { CategoryCode } from "@/modules/media/modules/category/types";
 
-import { redirect } from "next/navigation";
 import { getAllFranchisesView } from "@/modules/franchise/services";
-import { getAttributeListView } from "@/modules/attribute/services";
-import { ATTRIBUTE_TYPES_LIST } from "@/modules/attribute/consts";
+import { getAttributesViewGroupedByType } from "@/modules/attribute/services";
 
 type Props = {
-  category: Extract<CategoryCode, "board-game">;
+  category: CategoryCode;
+  structure: StructureCode;
   initialInputValues?: MediaViewBase;
 };
 
 export async function MediaBaseFormFields({
   category,
+  structure,
   initialInputValues,
 }: Props) {
-  const aResponse = await getAttributeListView();
+  const aResponse = await getAttributesViewGroupedByType(structure);
   const fResponse = await getAllFranchisesView();
 
   if (!aResponse.ok || !fResponse.ok) {
     redirect("/error");
   }
 
-  const attributeTypes = ATTRIBUTE_TYPES_LIST.map((type) => ({
-    ...type,
-    options: aResponse.data.filter((attribute) => attribute.type === type.code),
-  }));
-
+  const attributeGroups = aResponse.data;
   const franchises = fResponse.data;
 
   return (
@@ -103,11 +102,11 @@ export async function MediaBaseFormFields({
       <fieldset>
         <legend>Atributos</legend>
 
-        {attributeTypes.map(({ code, title, options }) => (
+        {attributeGroups.map(({ code, title, list }) => (
           <div key={code}>
             <label>{title}</label>
 
-            {options.map(({ id, label }) => (
+            {list.map(({ id, label }) => (
               <div key={id}>
                 <label>
                   <input type="checkbox" name="languageIds" value={id} />

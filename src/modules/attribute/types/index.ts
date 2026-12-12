@@ -5,6 +5,7 @@ export type * from "./attribute-type.type";
 /*Attribute*/
 export type * from "./attribute.type";
 export type * from "./attribute-view.type";
+export type * from "./grouped-attributes-by-type-and-structure.type";
 export type * from "./attribute-input.type";
 
 export type * from "./attribute-doc.type";
