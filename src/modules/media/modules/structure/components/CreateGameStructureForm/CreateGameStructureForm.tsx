@@ -16,6 +16,7 @@ export function CreateGameStructureForm({
       <form>
         <MediaBaseFormFields
           category={category}
+          structure="game"
           initialInputValues={initialInputValues}
         />
       </form>
