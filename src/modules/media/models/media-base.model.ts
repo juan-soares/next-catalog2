@@ -1,6 +1,7 @@
 import { Schema, model, models } from "mongoose";
 import { CATEGORY_CODE_LIST } from "@/modules/media/modules/category/config";
 import { assetSchema } from "@/modules/assets/models";
+import { MediaBaseAttributesSchema } from "@/modules/media/models";
 
 const MediaSchema = new Schema(
   {
@@ -31,32 +32,7 @@ const MediaSchema = new Schema(
       default: null,
     },
 
-    attributes: {
-      languageIds: [
-        {
-          type: Schema.Types.ObjectId,
-          ref: "Attribute",
-        },
-      ],
-      universeIds: [
-        {
-          type: Schema.Types.ObjectId,
-          ref: "Attribute",
-        },
-      ],
-      genreIds: [
-        {
-          type: Schema.Types.ObjectId,
-          ref: "Attribute",
-        },
-      ],
-      themeIds: [
-        {
-          type: Schema.Types.ObjectId,
-          ref: "Attribute",
-        },
-      ],
-    },
+    attributes: { type: MediaBaseAttributesSchema, required: true },
 
     gallery: [{ type: assetSchema }],
 

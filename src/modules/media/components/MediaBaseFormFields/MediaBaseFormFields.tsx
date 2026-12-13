@@ -51,6 +51,7 @@ export async function MediaBaseFormFields({
           <input
             id="translatedTitle"
             type="text"
+            name="translatedTitle"
             defaultValue={initialInputValues?.translatedTitle ?? ""}
           />
         </div>
