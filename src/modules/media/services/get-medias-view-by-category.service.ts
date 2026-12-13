@@ -7,7 +7,7 @@ import { getFranchiseAncestorsView } from "@/modules/franchise/services";
 import { mapMediaPopulatedDocToMediaView } from "@/modules/media/mappers";
 import { CategoryCode } from "@/modules/media/modules/category/types";
 
-export async function getMediaViewByCategory(
+export async function getMediasViewByCategory(
   category: CategoryCode,
 ): Promise<ServiceResponse<MediaView[]>> {
   const docs = await mediaRepository.find({ filters: { category } });

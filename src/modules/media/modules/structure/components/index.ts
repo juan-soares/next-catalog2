@@ -1,1 +1,1 @@
-export * from "./CreateGameStructureForm";
+export * from "./CreateGameForm";

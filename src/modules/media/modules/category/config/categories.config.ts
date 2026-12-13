@@ -6,7 +6,8 @@ import type {
 export const CATEGORIES_CONFIG = {
   "board-game": {
     code: "board-game",
-    url: "/jogos-de-tabuleiro",
+    url: "/categorias/jogos-de-tabuleiro",
     title: "Jogos de Tabuleiro",
+    structure: "game",
   },
 } satisfies Record<CategoryCode, Category>;

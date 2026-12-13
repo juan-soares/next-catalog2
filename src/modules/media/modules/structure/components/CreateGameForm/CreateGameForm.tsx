@@ -1,5 +1,6 @@
 import type { CategoryCode } from "@/modules/media/modules/category/types";
 import type { MediaView } from "@/modules/media/types/media-view";
+
 import { MediaBaseFormFields } from "@/modules/media/components";
 
 type Props = {
@@ -7,10 +8,7 @@ type Props = {
   initialInputValues?: MediaView;
 };
 
-export function CreateGameStructureForm({
-  category,
-  initialInputValues,
-}: Props) {
+export function CreateGameForm({ category, initialInputValues }: Props) {
   return (
     <div>
       <form>

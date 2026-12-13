@@ -1,6 +1,4 @@
 import { notFound } from "next/navigation";
-import { getCurrentTabByCategoryStructure } from "@/modules/media-category-structure/services";
-import { getMediaViewBySlug } from "@/modules/[old]/media/services";
 import { MediaHeader } from "@/modules/[old]/media/components";
 import {
   MediaTabContent,
