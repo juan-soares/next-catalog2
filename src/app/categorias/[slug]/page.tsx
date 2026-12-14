@@ -18,7 +18,7 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <div>
-      <h1>{category.singularTitle}</h1>
+      <h1>{category.pluralTitle}</h1>
 
       <AddNewItemLink baseUrl={category.url} />
 

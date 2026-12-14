@@ -46,30 +46,6 @@ export function BaseMediaFormFields() {
       </fieldset>
 
       <fieldset>
-        <legend>Informações Gerais</legend>
-
-        <div>
-          <label htmlFor="title">Título</label>
-          <input id="title" type="text" name="title" required />
-        </div>
-
-        <div>
-          <label htmlFor="translatedTitle">Título Traduzido</label>
-          <input id="translatedTitle" type="text" name="translatedTitle" />
-        </div>
-
-        <div>
-          <label htmlFor="release">Lançamento</label>
-          <input id="release" type="date" name="release" required />
-        </div>
-
-        <div>
-          <label htmlFor="synopsis">Sinopse</label>
-          <textarea id="synopsis" required />
-        </div>
-      </fieldset>
-
-      <fieldset>
         <legend>Atributos</legend>
 
         <div>
