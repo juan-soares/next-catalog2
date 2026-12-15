@@ -1,8 +1,8 @@
 export const ATTRIBUTE_TYPES_CODE_LIST = [
+  "universe",
   "language",
   "genre",
   "theme",
-  "universe",
   "edition",
   "mode",
   "gameplay",

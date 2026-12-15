@@ -1,4 +1,10 @@
-export function BaseMediaFormFields() {
+import { ReactNode } from "react";
+
+type Props = {
+  children: ReactNode;
+};
+
+export function BaseMediaFormFields({ children }: Props) {
   return (
     <>
       <fieldset>
@@ -21,9 +27,11 @@ export function BaseMediaFormFields() {
 
         <div>
           <label htmlFor="synopsis">Sinopse</label>
-          <textarea id="synopsis" required />
+          <textarea id="synopsis" name="synopsis" required />
         </div>
       </fieldset>
+
+      {children}
 
       <fieldset>
         <legend>Recursos</legend>
@@ -43,18 +51,76 @@ export function BaseMediaFormFields() {
           <label htmlFor="trailer">Trailer</label>
           <input id="trailer" type="file" name="trailer" accept="video/*" />
         </div>
+
+        <div>
+          <label htmlFor="gallery">Galeria</label>
+          <input
+            id="gallery"
+            type="file"
+            name="gallery"
+            accept="image/*"
+            multiple
+          />
+        </div>
+
+        <fieldset>
+          <legend>Arquivos</legend>
+
+          <div>
+            <label htmlFor="fileName">Título</label>
+            <input type="file" name="fileName" />
+          </div>
+        </fieldset>
       </fieldset>
 
       <fieldset>
         <legend>Atributos</legend>
 
         <div>
+          <label>Universos</label>
+
+          <div>
+            <input id="1" type="checkbox" name="universeIds" value="1" />
+            <label htmlFor="1">1</label>
+          </div>
+        </div>
+
+        <div>
           <label>Idiomas</label>
 
           <div>
-            <input id="1" type="checkbox" name="languageId" value="1" />
+            <input id="1" type="checkbox" name="languageIds" value="1" />
             <label htmlFor="1">1</label>
           </div>
+        </div>
+
+        <div>
+          <label>Gêneros</label>
+
+          <div>
+            <input id="1" type="checkbox" name="genreIds" value="1" />
+            <label htmlFor="1">1</label>
+          </div>
+        </div>
+
+        <div>
+          <label>Temáticas</label>
+
+          <div>
+            <input id="1" type="checkbox" name="themeIds" value="1" />
+            <label htmlFor="1">1</label>
+          </div>
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Continuidade</legend>
+
+        <div>
+          <label htmlFor="sequelMediaId">Sequência de:</label>
+          <select id="sequelMediaId" name="sequelMediaId" defaultValue={""}>
+            <option value="">Nenhum</option>
+          </select>
         </div>
       </fieldset>
 
@@ -69,7 +135,7 @@ export function BaseMediaFormFields() {
             required
           >
             <option value="" hidden>
-              Selecione...
+              Standard
             </option>
           </select>
         </div>
