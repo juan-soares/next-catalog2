@@ -1,4 +1,4 @@
-import "server-only";
+"use server";
 
 import type { ActionResponse } from "@/shared/types";
 import type { GameData } from "@/modules/media-structure/game/types";
