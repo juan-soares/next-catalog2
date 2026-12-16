@@ -1,16 +1,13 @@
-import type { AttributeView } from "@/modules/attribute/types";
+import type { GroupedAttributesByType } from "@/modules/attribute/types";
 import type { BaseMediaView } from "@/modules/media/types";
 
 import { BaseMediaFormFields } from "@/modules/media/components";
 
 type Props = {
   medias: BaseMediaView[];
-  editions: AttributeView[];
-  modes: AttributeView[];
-  gameplays: AttributeView[];
-};
+} & Pick<GroupedAttributesByType, "edition" | "mode" | "gameplay">;
 
-export function GameForm({ editions, medias, modes, gameplays }: Props) {
+export function GameForm({ medias, edition, mode, gameplay }: Props) {
   return (
     <form>
       <BaseMediaFormFields>
@@ -23,7 +20,7 @@ export function GameForm({ editions, medias, modes, gameplays }: Props) {
             <select id="editionId" name="editionId" required>
               <option value="">Base</option>
 
-              {editions.map(({ id, label }) => (
+              {edition.list.map(({ id, label }) => (
                 <option key={id} value={id}>
                   {label}
                 </option>
@@ -79,7 +76,7 @@ export function GameForm({ editions, medias, modes, gameplays }: Props) {
             <select id="modeIds" name="modeIds" required>
               <option value="">Selecione...</option>
 
-              {modes.map(({ id, label }) => (
+              {mode.list.map(({ id, label }) => (
                 <option key={id} value={id}>
                   {label}
                 </option>
@@ -90,7 +87,7 @@ export function GameForm({ editions, medias, modes, gameplays }: Props) {
           <div>
             <label>Gameplays</label>
 
-            {gameplays.map(({ id, label }) => (
+            {gameplay.list.map(({ id, label }) => (
               <div key={id}>
                 <input id={id} type="checkbox" name="gameplayIds" />
                 <label htmlFor={id}>{label}</label>
