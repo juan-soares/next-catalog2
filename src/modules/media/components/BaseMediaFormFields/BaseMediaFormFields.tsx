@@ -1,5 +1,6 @@
 import { ReactNode } from "react";
 import type { GroupedAttributesByType } from "@/modules/attribute/types";
+import { AttributeCheckboxGroup } from "@/modules/attribute/components";
 
 type Props = {
   children: ReactNode;
@@ -80,49 +81,29 @@ export function BaseMediaFormFields({ children, attributes }: Props) {
       <fieldset>
         <legend>Atributos</legend>
 
-        <div>
-          <label>Universos</label>
+        <AttributeCheckboxGroup
+          fieldName={universe.code}
+          title={universe.title}
+          list={universe.list}
+        />
 
-          {universe.list.map(({ id, label }) => (
-            <div key={id}>
-              <input id={id} type="checkbox" name="universeIds" value={id} />
-              <label htmlFor={id}>{label}</label>
-            </div>
-          ))}
-        </div>
+        <AttributeCheckboxGroup
+          fieldName={language.code}
+          title={language.title}
+          list={language.list}
+        />
 
-        <div>
-          <label>Idiomas</label>
+        <AttributeCheckboxGroup
+          fieldName={genre.code}
+          title={genre.title}
+          list={genre.list}
+        />
 
-          {language.list.map(({ id, label }) => (
-            <div key={id}>
-              <input id={id} type="checkbox" name="languageIds" value={id} />
-              <label htmlFor={id}>{label}</label>
-            </div>
-          ))}
-        </div>
-
-        <div>
-          <label>Gêneros</label>
-
-          {genre.list.map(({ id, label }) => (
-            <div key={id}>
-              <input id={id} type="checkbox" name="genreIds" value={id} />
-              <label htmlFor={id}>{label}</label>
-            </div>
-          ))}
-        </div>
-
-        <div>
-          <label>Temáticas</label>
-
-          {theme.list.map(({ id, label }) => (
-            <div key={id}>
-              <input id={id} type="checkbox" name="themeIds" value={id} />
-              <label htmlFor={id}>{label}</label>
-            </div>
-          ))}
-        </div>
+        <AttributeCheckboxGroup
+          fieldName={theme.code}
+          title={theme.title}
+          list={theme.list}
+        />
       </fieldset>
 
       <fieldset>

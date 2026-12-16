@@ -1,18 +1,30 @@
+import { useActionState } from "react";
+
 import type { GroupedAttributesByType } from "@/modules/attribute/types";
 import type { BaseMediaView } from "@/modules/media/types";
+import type { ActionResponse } from "@/shared/types";
 
 import { BaseMediaFormFields } from "@/modules/media/components";
+import { AttributeCheckboxGroup } from "@/modules/attribute/components";
 
 type Props = {
   medias: BaseMediaView[];
   attributes: GroupedAttributesByType;
 };
 
+const initialState: ActionResponse = {
+  status: "",
+};
+
 export function GameForm({ attributes, medias }: Props) {
   const { mode, edition, gameplay } = attributes;
+  const [state, formAction, isPending] = useActionState(
+    createGameAction,
+    initialState,
+  );
 
   return (
-    <form>
+    <form action={formAction}>
       <BaseMediaFormFields attributes={attributes}>
         <fieldset>
           <legend>Edição</legend>
@@ -78,30 +90,17 @@ export function GameForm({ attributes, medias }: Props) {
             />
           </div>
 
-          <div>
-            <label htmlFor="modeIds">Modos</label>
+          <AttributeCheckboxGroup
+            fieldName={mode.code}
+            title={mode.title}
+            list={mode.list}
+          />
 
-            <select id="modeIds" name="modeIds" defaultValue={""} required>
-              <option value="">Selecione...</option>
-
-              {mode.list.map(({ id, label }) => (
-                <option key={id} value={id}>
-                  {label}
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div>
-            <label>Gameplays</label>
-
-            {gameplay.list.map(({ id, label }) => (
-              <div key={id}>
-                <input id={id} type="checkbox" name="gameplayIds" />
-                <label htmlFor={id}>{label}</label>
-              </div>
-            ))}
-          </div>
+          <AttributeCheckboxGroup
+            fieldName={gameplay.code}
+            title={gameplay.title}
+            list={gameplay.list}
+          />
         </fieldset>
       </BaseMediaFormFields>
 
