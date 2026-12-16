@@ -1,12 +1,12 @@
 import type {
   AttributeTypeCode,
   AttributeView,
-  Attribute,
+  AttributeType,
 } from "@/modules/attribute/types";
 
 export type GroupedAttributesByType = Record<
   AttributeTypeCode,
-  Attribute & {
+  AttributeType & {
     list: AttributeView[];
   }
 >;

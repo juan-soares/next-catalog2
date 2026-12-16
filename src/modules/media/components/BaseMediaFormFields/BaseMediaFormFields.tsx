@@ -1,10 +1,14 @@
 import { ReactNode } from "react";
+import type { GroupedAttributesByType } from "@/modules/attribute/types";
 
 type Props = {
   children: ReactNode;
+  attributes: GroupedAttributesByType;
 };
 
-export function BaseMediaFormFields({ children }: Props) {
+export function BaseMediaFormFields({ children, attributes }: Props) {
+  const { universe, genre, language, theme } = attributes;
+
   return (
     <>
       <fieldset>
@@ -79,37 +83,45 @@ export function BaseMediaFormFields({ children }: Props) {
         <div>
           <label>Universos</label>
 
-          <div>
-            <input id="1" type="checkbox" name="universeIds" value="1" />
-            <label htmlFor="1">1</label>
-          </div>
+          {universe.list.map(({ id, label }) => (
+            <div key={id}>
+              <input id={id} type="checkbox" name="universeIds" value={id} />
+              <label htmlFor={id}>{label}</label>
+            </div>
+          ))}
         </div>
 
         <div>
           <label>Idiomas</label>
 
-          <div>
-            <input id="1" type="checkbox" name="languageIds" value="1" />
-            <label htmlFor="1">1</label>
-          </div>
+          {language.list.map(({ id, label }) => (
+            <div key={id}>
+              <input id={id} type="checkbox" name="languageIds" value={id} />
+              <label htmlFor={id}>{label}</label>
+            </div>
+          ))}
         </div>
 
         <div>
           <label>Gêneros</label>
 
-          <div>
-            <input id="1" type="checkbox" name="genreIds" value="1" />
-            <label htmlFor="1">1</label>
-          </div>
+          {genre.list.map(({ id, label }) => (
+            <div key={id}>
+              <input id={id} type="checkbox" name="genreIds" value={id} />
+              <label htmlFor={id}>{label}</label>
+            </div>
+          ))}
         </div>
 
         <div>
           <label>Temáticas</label>
 
-          <div>
-            <input id="1" type="checkbox" name="themeIds" value="1" />
-            <label htmlFor="1">1</label>
-          </div>
+          {theme.list.map(({ id, label }) => (
+            <div key={id}>
+              <input id={id} type="checkbox" name="themeIds" value={id} />
+              <label htmlFor={id}>{label}</label>
+            </div>
+          ))}
         </div>
       </fieldset>
 

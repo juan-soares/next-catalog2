@@ -13,7 +13,7 @@ export async function findAttributes({
 }: FindAttributeDocProps): Promise<AttributeDoc[]> {
   await connectToMongoDB();
 
-  return AttributeModel.find({ filters })
+  return AttributeModel.find(filters)
     .collation({
       locale: "pt",
       strength: 1,

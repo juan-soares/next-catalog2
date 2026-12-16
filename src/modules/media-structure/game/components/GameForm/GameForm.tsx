@@ -5,20 +5,23 @@ import { BaseMediaFormFields } from "@/modules/media/components";
 
 type Props = {
   medias: BaseMediaView[];
-} & Pick<GroupedAttributesByType, "edition" | "mode" | "gameplay">;
+  attributes: GroupedAttributesByType;
+};
 
-export function GameForm({ medias, edition, mode, gameplay }: Props) {
+export function GameForm({ attributes, medias }: Props) {
+  const { mode, edition, gameplay } = attributes;
+
   return (
     <form>
-      <BaseMediaFormFields>
+      <BaseMediaFormFields attributes={attributes}>
         <fieldset>
           <legend>Edição</legend>
 
           <div>
             <label htmlFor="editionId">Edição</label>
 
-            <select id="editionId" name="editionId" required>
-              <option value="">Base</option>
+            <select id="editionId" name="editionId" defaultValue={""} required>
+              <option value="">Selecione...</option>
 
               {edition.list.map(({ id, label }) => (
                 <option key={id} value={id}>
@@ -31,7 +34,12 @@ export function GameForm({ medias, edition, mode, gameplay }: Props) {
           <div>
             <label htmlFor="baseEditionId">Jogo Base</label>
 
-            <select id="baseEditionId" name="baseEditionId" required>
+            <select
+              id="baseEditionId"
+              name="baseEditionId"
+              defaultValue={""}
+              required
+            >
               <option value="">Nenhum</option>
 
               {medias.map(({ id, title }) => (
@@ -73,7 +81,7 @@ export function GameForm({ medias, edition, mode, gameplay }: Props) {
           <div>
             <label htmlFor="modeIds">Modos</label>
 
-            <select id="modeIds" name="modeIds" required>
+            <select id="modeIds" name="modeIds" defaultValue={""} required>
               <option value="">Selecione...</option>
 
               {mode.list.map(({ id, label }) => (
