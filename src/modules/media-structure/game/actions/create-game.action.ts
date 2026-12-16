@@ -7,6 +7,7 @@ import { Types } from "mongoose";
 import { createGameSchema } from "@/modules/media-structure/game/schemas";
 import { storageAsset } from "@/modules/assets/services";
 import { generateCustomSlug } from "@/shared/utils";
+import { mediaRepository } from "@/modules/media/repository";
 
 export async function createGameAction(
   initialState: ActionResponse,
@@ -145,7 +146,7 @@ export async function createGameAction(
       gameplayIds: input.gameplayIds.map((id) => new Types.ObjectId(id)),
     };
 
-    const doc = await mediaModelRepository.createOne(data);
+    const doc = await mediaRepository.createOne(data);
 
     if (!doc) {
       return {
