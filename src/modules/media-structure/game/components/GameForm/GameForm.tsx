@@ -1,6 +1,16 @@
+import type { AttributeView } from "@/modules/attribute/types";
+import type { BaseMediaView } from "@/modules/media/types";
+
 import { BaseMediaFormFields } from "@/modules/media/components";
 
-export function GameForm() {
+type Props = {
+  medias: BaseMediaView[];
+  editions: AttributeView[];
+  modes: AttributeView[];
+  gameplays: AttributeView[];
+};
+
+export function GameForm({ editions, medias, modes, gameplays }: Props) {
   return (
     <form>
       <BaseMediaFormFields>
@@ -12,6 +22,12 @@ export function GameForm() {
 
             <select id="editionId" name="editionId" required>
               <option value="">Base</option>
+
+              {editions.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -20,6 +36,12 @@ export function GameForm() {
 
             <select id="baseEditionId" name="baseEditionId" required>
               <option value="">Nenhum</option>
+
+              {medias.map(({ id, title }) => (
+                <option key={id} value={id}>
+                  {title}
+                </option>
+              ))}
             </select>
           </div>
         </fieldset>
@@ -52,12 +74,28 @@ export function GameForm() {
           </div>
 
           <div>
+            <label htmlFor="modeIds">Modos</label>
+
+            <select id="modeIds" name="modeIds" required>
+              <option value="">Selecione...</option>
+
+              {modes.map(({ id, label }) => (
+                <option key={id} value={id}>
+                  {label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <div>
             <label>Gameplays</label>
 
-            <div>
-              <input id="" type="checkbox" name="gameplayIds" />
-              <label htmlFor="1">1</label>
-            </div>
+            {gameplays.map(({ id, label }) => (
+              <div key={id}>
+                <input id={id} type="checkbox" name="gameplayIds" />
+                <label htmlFor={id}>{label}</label>
+              </div>
+            ))}
           </div>
         </fieldset>
       </BaseMediaFormFields>

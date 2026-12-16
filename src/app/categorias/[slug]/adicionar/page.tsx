@@ -16,11 +16,16 @@ export default async function CreateMediaPage({ params }: Props) {
 
   const category = response.data;
 
+  const attributes = {
+    languages:[];
+    
+  }
+
   return (
     <div>
       <h1>Adicionar {category.singularTitle}</h1>
 
-      <MediaFormByStructure structure={category.structure} />
+      <MediaFormByStructure structure={category.structure} attributes={attributes}/>
     </div>
   );
 }
