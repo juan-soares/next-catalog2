@@ -12,9 +12,7 @@ export async function findMovie({
   filters,
 }: FindMovieDocProps): Promise<MoviePopulatedDoc | null> {
   await connectToMongoDB();
-  console.log(
-    await MovieModel.findOne({ slug: "asas-b789f" }).lean<MoviePopulatedDoc>(),
-  );
+  console.log(await MovieModel.find().lean<MoviePopulatedDoc>());
 
   return MovieModel.findOne(filters).lean<MoviePopulatedDoc>();
 }
