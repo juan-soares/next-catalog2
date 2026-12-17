@@ -1,2 +1,2 @@
-export * from "./structures-code-list-config.config";
-export * from "./attributes-type-by-structure-config.config";
+export * from "./structures-key-list.config";
+export * from "./components-by-structure.config";

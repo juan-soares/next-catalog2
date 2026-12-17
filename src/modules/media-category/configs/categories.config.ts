@@ -1,12 +1,12 @@
-import type { Category, CategoryCode } from "@/modules/media-category/types";
+import type { Category, CategoryKey } from "@/modules/media-category/types";
 
 export const CATEGORIES_CONFIG = {
-  "board-game": {
-    code: "board-game",
-    singularTitle: "Jogo de Tabuleiro",
-    pluralTitle: "Jogos de Tabuleiro",
-    url: "/categorias/jogos-de-tabuleiro",
-    slug: "jogos-de-tabuleiro",
-    structure: "game",
+  "live-action-movie": {
+    key: "live-action-movie",
+    structure: "movie",
+    singularTitle: "Filme Live-Action",
+    pluralTitle: "Filmes Live-Action",
+    slug: "filmes-live-action",
+    url: "/categorias/filmes-live-action",
   },
-} satisfies Record<CategoryCode, Category>;
+} satisfies Record<CategoryKey, Category>;

@@ -4,8 +4,8 @@ import { CATEGORY_LIST } from "@/modules/media-category/consts";
 export function CategoriesNavbar() {
   return (
     <nav>
-      {CATEGORY_LIST.map(({ code, url, pluralTitle }) => (
-        <Link key={code} href={url}>
+      {CATEGORY_LIST.map(({ key, url, pluralTitle }) => (
+        <Link key={key} href={url}>
           {pluralTitle}
         </Link>
       ))}

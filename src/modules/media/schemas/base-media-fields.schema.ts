@@ -11,14 +11,6 @@ export const baseMediaFieldsSchema = z.object({
   trailer: assetVideoSchema.optional(),
   gallery: z.array(assetImageSchema).default([]),
 
-  universeIds: z.array(
-    z.string().min(1, "Ao menos um universo é obrigatório."),
-  ),
-  languageIds: z.array(z.string().min(1, "Ao menos um idioma é obrigatório.")),
-  genreIds: z.array(z.string().min(1, "Ao menos um idioma é obrigatório.")),
-  themeIds: z.array(z.string().min(1, "Ao menos uma temática é obrigatória.")),
-
-  sequelMediaId: z.string().transform((value) => value.trim() || null),
-
-  mostRecentFranchiseId: z.string().min(1, "A franquia é obrigatória."),
+  acquired: z.enum(["true", "false"]).transform((value) => value === "true"),
+  consumed: z.enum(["true", "false"]).transform((value) => value === "true"),
 });

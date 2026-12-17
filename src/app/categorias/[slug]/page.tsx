@@ -9,6 +9,7 @@ type Props = {
 
 export default async function CategoryPage({ params }: Props) {
   const { slug } = await params;
+
   const response = getCategoryBySlug(slug);
   if (!response.ok) {
     notFound();

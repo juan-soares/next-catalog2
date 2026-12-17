@@ -1,43 +1,30 @@
-import { notFound, redirect } from "next/navigation";
+import { notFound } from "next/navigation";
 import { getCategoryBySlug } from "@/modules/media-category/services";
-import { MediaFormByStructure } from "@/modules/media/components";
-import { getGroupedAttributesByType } from "@/modules/attribute/services";
-
-import { BaseMediaView } from "@/modules/media/types";
+import { COMPONENTS_BY_STRUCTURE_CONFIG } from "@/modules/media-structure/configs";
 
 type Props = {
   params: Promise<{ slug: string }>;
 };
+
 export default async function CreateMediaPage({ params }: Props) {
   const { slug } = await params;
 
-  const [response, aResponse] = await Promise.all([
-    getCategoryBySlug(slug),
-    getGroupedAttributesByType(),
-  ]);
+  const response = getCategoryBySlug(slug);
 
   if (!response.ok) {
     notFound();
   }
 
-  if (!aResponse.ok) {
-    redirect("/error");
-  }
-
   const category = response.data;
-  const attributes = aResponse.data;
 
-  const medias: BaseMediaView[] = [];
+  const CreateMediaForm =
+    COMPONENTS_BY_STRUCTURE_CONFIG[category.structure].create;
 
   return (
     <div>
       <h1>Adicionar {category.singularTitle}</h1>
 
-      <MediaFormByStructure
-        structure={category.structure}
-        attributes={attributes}
-        medias={medias}
-      />
+      <CreateMediaForm />
     </div>
   );
 }

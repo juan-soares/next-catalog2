@@ -16,7 +16,7 @@ type Props = {
 };
 
 export function AttributesManagementByType({ type, records }: Props) {
-  const { Icon, title, singularTitle } = ATTRIBUTE_TYPES_CONFIG[type];
+  const { title, singularTitle } = ATTRIBUTE_TYPES_CONFIG[type];
 
   const [isManagementVisible, setIsManagementVisible] = useState(false);
   const toggleManagementVisibility = () =>
@@ -26,10 +26,7 @@ export function AttributesManagementByType({ type, records }: Props) {
     <section>
       <header>
         <div>
-          <h2>
-            <Icon />
-            {title}
-          </h2>
+          <h2>{title}</h2>
         </div>
 
         <div>
