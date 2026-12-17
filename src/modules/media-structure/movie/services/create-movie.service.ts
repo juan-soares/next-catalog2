@@ -23,7 +23,7 @@ export async function createMovie(
 
   const release = {
     date: releaseDate,
-    year: releaseDate.getFullYear(),
+    year: releaseDate.getUTCFullYear(),
   };
 
   const [coverResponse, trailerResponse] = await Promise.all([
@@ -63,7 +63,7 @@ export async function createMovie(
     ),
   );
 
-  if (!galleryResponses.find((response) => !response.ok)) {
+  if (galleryResponses.some((response) => !response.ok)) {
     return {
       ok: false,
       message: "Alguma imagem da galeria não pode ser salva.",

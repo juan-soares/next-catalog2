@@ -2,6 +2,7 @@ import { notFound } from "next/navigation";
 import { getCategoryBySlug } from "@/modules/media-category/services";
 import { AddNewItemLink } from "@/shared/components";
 import { MediaList } from "@/modules/media/components";
+import { COMPONENTS_BY_STRUCTURE_CONFIG } from "@/modules/media-structure/configs";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -17,13 +18,8 @@ export default async function CategoryPage({ params }: Props) {
 
   const category = response.data;
 
-  return (
-    <div>
-      <h1>{category.pluralTitle}</h1>
+  const CategoryPageByStructure =
+    COMPONENTS_BY_STRUCTURE_CONFIG[category.structure].list;
 
-      <AddNewItemLink baseUrl={category.url} />
-
-      <MediaList list={[]} />
-    </div>
-  );
+  return <CategoryPageByStructure category={category} />;
 }

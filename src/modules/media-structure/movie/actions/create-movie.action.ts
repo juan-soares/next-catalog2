@@ -13,7 +13,7 @@ export async function createMovieAction(
     const zodResponse = createMovieSchema.safeParse({
       category: formData.get("category"),
       title: formData.get("title"),
-      translatedTitle: formData.get("translatedTite"),
+      translatedTitle: formData.get("translatedTitle"),
       release: formData.get("release"),
       synopsis: formData.get("synopsis"),
       cover: formData.get("cover"),
@@ -41,7 +41,7 @@ export async function createMovieAction(
     return {
       status: "success",
       message: "Filme salvo com sucesso!",
-      redirectTo: "/",
+      redirectTo: response.data.url,
     };
   } catch (error) {
     console.error("Erro inesperado em [createMovieAction]:", error);

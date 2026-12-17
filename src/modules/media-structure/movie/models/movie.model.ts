@@ -3,4 +3,6 @@ import { Schema } from "mongoose";
 
 const MovieSchema = new Schema({});
 
-export const MovieModel = MediaModel.discriminator("movie", MovieSchema);
+export const MovieModel =
+  (MediaModel.discriminators?.movie as typeof MediaModel | undefined) ??
+  MediaModel.discriminator("movie", MovieSchema);
