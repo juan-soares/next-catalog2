@@ -1,6 +1,14 @@
-export function BaseMediaFormFields() {
+import type { CategoryKey } from "@/modules/media-category/types";
+
+type Props = {
+  category: CategoryKey;
+};
+
+export function BaseMediaFormFields({ category }: Props) {
   return (
     <>
+      <input type="hidden" name="category" value={category} required />
+
       <fieldset>
         <legend>Informações Gerais</legend>
 

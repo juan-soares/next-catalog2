@@ -1,14 +1,17 @@
 "use server";
 
 import type { ActionResponse } from "@/shared/types";
-import { createMovieSchema } from "../schemas";
+
+import { createMovieSchema } from "@/modules/media-structure/movie/schemas";
+import { createMovie } from "@/modules/media-structure/movie/services";
 
 export async function createMovieAction(
-  formState: ActionResponse,
+  _formState: ActionResponse,
   formData: FormData,
 ): Promise<ActionResponse> {
   try {
     const zodResponse = createMovieSchema.safeParse({
+      category: formData.get("category"),
       title: formData.get("title"),
       translatedTitle: formData.get("translatedTite"),
       release: formData.get("release"),
@@ -19,6 +22,21 @@ export async function createMovieAction(
       acquired: formData.get("acquired"),
       consumed: formData.get("consumed"),
     });
+
+    if (!zodResponse.success) {
+      return {
+        status: "error",
+        message: `Erro ao validar o formulário: ${zodResponse.error.issues
+          .map((issue) => issue.message)
+          .join(" ")}`,
+      };
+    }
+
+    const response = await createMovie(zodResponse.data);
+
+    if (!response.ok) {
+      return { status: "error", message: response.message };
+    }
 
     return {
       status: "success",

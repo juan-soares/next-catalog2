@@ -1,13 +1,19 @@
 "use client";
 
+import type { CategoryKey } from "@/modules/media-category/types";
+
 import { Form } from "@/shared/components";
 import { createMovieAction } from "@/modules/media-structure/movie/actions";
 import { BaseMediaFormFields } from "@/modules/media/components";
 
-export function CreateMovieForm() {
+type Props = {
+  category: CategoryKey;
+};
+
+export function CreateMovieForm({ category }: Props) {
   return (
     <Form action={createMovieAction}>
-      <BaseMediaFormFields />
+      <BaseMediaFormFields category={category} />
     </Form>
   );
 }
