@@ -1,1 +1,1 @@
-export * from "./get-category-by-url-or-not-found.service";
+export * from "./get-category-config-by-url-or-not-found.service";

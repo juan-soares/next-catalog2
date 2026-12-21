@@ -1,2 +1,1 @@
-export type * from "./base-media-view.type";
-export type * from "./media-filter.view.type";
+export type * from "./media-view-filter.type";

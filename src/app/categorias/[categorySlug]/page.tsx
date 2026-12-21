@@ -1,9 +1,7 @@
+import { getCategoryConfigByUrlOrNotFound } from "@/modules/media-category/services";
+import { getFiltersByStructure } from "@/modules/media-structure/services";
+import { MediaFilters } from "@/modules/media/components";
 import { redirect } from "next/navigation";
-
-import { getAllFranchisesView } from "@/modules/franchise/services";
-import { getCategoryByUrlOrNotFound } from "@/modules/media-category/services";
-import { MediaFilters, MediaList } from "@/modules/media/components";
-import { getMediaFiltersByStructure } from "@/modules/media-structure/services";
 
 type Props = {
   params: Promise<{ categorySlug: string }>;
@@ -12,27 +10,22 @@ type Props = {
 export default async function CategoryPage({ params }: Props) {
   const { categorySlug } = await params;
 
-  const category = await getCategoryByUrlOrNotFound(categorySlug);
+  const category = await getCategoryConfigByUrlOrNotFound(categorySlug);
 
-  const [fResponse, filtersResponse] = await Promise.all([
-    getAllFranchisesView(),
-    getMediaFiltersByStructure(category.structure),
-  ]);
+  const fResponse = await getFiltersByStructure(category.structure);
 
-  if (!fResponse.ok || !filtersResponse.ok) {
-    console.error("Erro ao consultar filtros ou franquias.");
+  if (!fResponse.ok) {
+    console.error(fResponse.message);
     redirect("/error");
   }
 
-  const franchises = fResponse.data;
-  const filters = filtersResponse.data;
+  const filters = fResponse.data;
 
   return (
     <div>
       <h1>{category.pluralTitle}</h1>
 
-      <MediaFilters filters={filters} franchises={franchises} />
-      <MediaList list={[]} />
+      <MediaFilters filters={filters} />
     </div>
   );
 }

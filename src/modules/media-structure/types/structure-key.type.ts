@@ -1,3 +1,3 @@
-import { STRUCTURES_KEY_LIST } from "@/modules/media-structure/config";
+import { STRUCTURES_KEY_LIST_CONFIG } from "@/modules/media-structure/configs";
 
-export type StructureKey = (typeof STRUCTURES_KEY_LIST)[number];
+export type StructureKey = (typeof STRUCTURES_KEY_LIST_CONFIG)[number];

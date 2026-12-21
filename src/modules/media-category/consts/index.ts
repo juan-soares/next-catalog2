@@ -1,1 +1,1 @@
-export * from "./category-list.const";
+export * from "./categories-config-list.const";

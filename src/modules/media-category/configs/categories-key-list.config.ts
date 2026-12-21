@@ -1,0 +1,1 @@
+export const CATEGORIES_KEY_LIST_CONFIG = ["live-action-movie"] as const;
