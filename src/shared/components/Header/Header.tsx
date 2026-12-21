@@ -1,5 +1,5 @@
-import { CategoriesNavbar } from "@/modules/media-category/components";
 import { Logo } from "@/shared/components/Logo";
+import { CategoriesNavbar } from "@/modules/media-category/components";
 
 export function Header() {
   return (

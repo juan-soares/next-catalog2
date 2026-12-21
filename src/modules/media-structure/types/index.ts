@@ -1,2 +1,2 @@
 export type * from "./structure-key.type";
-export type * from "./structure-components-config.type";
+export type * from "./structure-config.type";

@@ -5,7 +5,7 @@ import { franchiseRepository } from "@/modules/franchise/repository";
 import { mapFranchiseDocToFranchiseView } from "@/modules/franchise/mappers";
 
 export async function getMainFranchisesView(
-  q: string,
+  q?: string,
 ): Promise<ServiceResponse<FranchiseView[]>> {
   try {
     const docs = await franchiseRepository.find({

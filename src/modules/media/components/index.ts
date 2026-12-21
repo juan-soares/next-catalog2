@@ -1,4 +1,5 @@
 export * from "./MediaCard";
 export * from "./MediaList";
 
-export * from "./BaseMediaFormFields";
+export * from "./MediaFilter";
+export * from "./MediaFilters";
