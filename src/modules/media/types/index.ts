@@ -1,1 +1,6 @@
 export type * from "./media-view-filter.type";
+export type * from "./media-view.type";
+
+export type * from "./media-data.type";
+export type * from "./media-doc.type";
+export type * from "./media-populated-doc.type";

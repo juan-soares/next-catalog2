@@ -1,7 +1,9 @@
+import { redirect } from "next/navigation";
+
 import { getCategoryConfigByUrlOrNotFound } from "@/modules/media-category/services";
 import { getFiltersByStructure } from "@/modules/media-structure/services";
-import { MediaFilters } from "@/modules/media/components";
-import { redirect } from "next/navigation";
+import { MediaFilters, MediaList } from "@/modules/media/components";
+import { getMediasViewByCategory } from "@/modules/media/services";
 
 type Props = {
   params: Promise<{ categorySlug: string }>;
@@ -12,20 +14,26 @@ export default async function CategoryPage({ params }: Props) {
 
   const category = await getCategoryConfigByUrlOrNotFound(categorySlug);
 
-  const fResponse = await getFiltersByStructure(category.structure);
+  const [fResponse, mResponse] = await Promise.all([
+    getFiltersByStructure(category.structure),
+    getMediasViewByCategory(category.key),
+  ]);
 
-  if (!fResponse.ok) {
-    console.error(fResponse.message);
+  if (!fResponse.ok || !mResponse.ok) {
+    console.error("Ocorreu um erro ao carregar os dados da página");
     redirect("/error");
   }
 
   const filters = fResponse.data;
+  const medias = mResponse.data;
 
   return (
     <div>
       <h1>{category.pluralTitle}</h1>
 
       <MediaFilters filters={filters} />
+
+      <MediaList list={medias} />
     </div>
   );
 }
