@@ -13,7 +13,7 @@ export function MediaFilters({ filters }: Props) {
 
       <form method="GET">
         <div>
-          <input type="search" placeholder="Pesquisar..." />
+          <input type="search" placeholder="Pesquisar..." name="q" />
           <button type="submit">OK</button>
         </div>
 

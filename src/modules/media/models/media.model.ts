@@ -5,6 +5,7 @@ import { model, models, Schema } from "mongoose";
 import type { MediaData } from "@/modules/media/types";
 
 import { AssetSchema } from "@/modules/assets/models";
+import { ReleaseSchema } from "@/modules/media/models";
 
 export const MediaSchema = new Schema(
   {
@@ -17,8 +18,7 @@ export const MediaSchema = new Schema(
       required: true,
     },
     release: {
-      date: { type: Date, required: true },
-      year: { type: Number, required: true },
+      type: ReleaseSchema,
       required: true,
     },
     synopsis: { type: String, required: true },
