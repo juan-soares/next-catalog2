@@ -15,7 +15,6 @@ export const MediaSchema = new Schema(
       type: String,
       trim: true,
       default: null,
-      required: true,
     },
     release: {
       type: ReleaseSchema,

@@ -4,6 +4,7 @@ import { getCategoryConfigByUrlOrNotFound } from "@/modules/media-category/servi
 import { getFiltersByStructure } from "@/modules/media-structure/services";
 import { MediaFilters, MediaList } from "@/modules/media/components";
 import { getMediaListViewByCategory } from "@/modules/media/services";
+import { AddNewItemLink } from "@/shared/components";
 
 type Props = {
   params: Promise<{ categorySlug: string }>;
@@ -30,6 +31,8 @@ export default async function CategoryPage({ params }: Props) {
   return (
     <div>
       <h1>{category.pluralTitle}</h1>
+
+      <AddNewItemLink baseUrl={category.url} />
 
       <MediaFilters filters={filters} />
 
