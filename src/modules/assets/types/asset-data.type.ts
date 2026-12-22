@@ -1,6 +1,4 @@
-export type AssetData = {
-  fileName: string;
-  size: number;
-  url: string;
-  mimeType: string;
-};
+import { InferSchemaType } from "mongoose";
+import { AssetSchema } from "@/modules/assets/models";
+
+export type AssetData = InferSchemaType<typeof AssetSchema>;

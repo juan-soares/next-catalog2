@@ -1,3 +1,4 @@
-import type { MovieMediaData } from "@/modules/media-structure-movie/types";
+import { InferSchemaType } from "mongoose";
+import { MediaSchema } from "@/modules/media/models";
 
-export type MediaData = MovieMediaData;
+export type MediaData = InferSchemaType<typeof MediaSchema>;

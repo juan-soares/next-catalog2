@@ -7,11 +7,11 @@ import type { MediaView } from "@/modules/media/types";
 import { mediaRepository } from "@/modules/media/repository";
 import { mapMediaDocToMediaView } from "@/modules/media/mappers";
 
-export async function getMediasViewByCategory(
+export async function getMediaListViewByCategory(
   category: CategoryKey,
 ): Promise<ServiceResponse<MediaView[]>> {
   try {
-    const docs = await mediaRepository.findMany({ filters: { category } });
+    const docs = await mediaRepository.findList({ filters: { category } });
 
     return {
       ok: true,

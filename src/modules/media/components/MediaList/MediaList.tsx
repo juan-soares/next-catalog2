@@ -1,9 +1,9 @@
-import type { MediaBaseView } from "@/modules/media-base/types";
+import type { MediaListItemView } from "@/modules/media/types";
 
 import { MediaCard } from "@/modules/media/components";
 
 type Props = {
-  list: MediaBaseView[];
+  list: MediaListItemView[];
 };
 
 export function MediaList({ list }: Props) {

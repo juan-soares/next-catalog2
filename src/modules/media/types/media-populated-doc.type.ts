@@ -1,3 +1,3 @@
-import type { MovideMediaPopulatedDoc } from "@/modules/media-structure-movie/types";
+import type { MediaDoc } from "@/modules/media/types";
 
-export type MediaPopulatedDoc = MovideMediaPopulatedDoc;
+export type MediaPopulatedDoc = MediaDoc & {};

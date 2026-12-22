@@ -1,5 +1,5 @@
-import { findMedias } from "./find-medias.repository";
+import { findMediaList } from "./find-media-list.repository";
 
 export const mediaRepository = {
-  findMany: findMedias,
+  findList: findMediaList,
 };

@@ -1,3 +1,4 @@
-import type { MovieMediaDoc } from "@/modules/media-structure-movie/types";
+import { HydratedDocument } from "mongoose";
+import type { MediaData } from "@/modules/media/types";
 
-export type MediaDoc = MovieMediaDoc;
+export type MediaDoc = HydratedDocument<MediaData>;

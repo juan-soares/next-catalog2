@@ -1,18 +1,21 @@
-import type { MediaPopulatedDoc, MediaView } from "@/modules/media/types";
+import type { MediaDoc, MediaView } from "@/modules/media/types";
 
-import { mapMovieMediaDocToMovieMediaView } from "@/modules/media-structure-movie/mappers";
-import { mapMediaBaseDocToMediaBaseView } from "@/modules/media-base/mappers";
+export function mapMediaDocToMediaView(doc: MediaDoc): MediaView {
+  return {
+    id: doc._id.toString(),
+    url: doc.url,
+    title: doc.title,
+    translatedTitle: doc.translatedTitle,
+    release: {
+      date: doc.release.date.toLocaleString("pt-br"),
+      year: doc.release.year,
+    },
+    synopsis: doc.synopsis,
 
-export function mapMediaDocToMediaView(doc: MediaPopulatedDoc): MediaView {
-  switch (doc.structure) {
-    case "movie":
-      return mapMovieMediaDocToMovieMediaView(doc);
-
-    default:
-      return {
-        ...mapMediaBaseDocToMediaBaseView(doc),
-        category: doc.category,
-        structure: doc.structure,
-      };
-  }
+    cover: {
+      id: doc.cover.fileName,
+      src: doc.cover.url,
+      alt: `Capa da mídia ${doc.title}.`,
+    },
+  };
 }

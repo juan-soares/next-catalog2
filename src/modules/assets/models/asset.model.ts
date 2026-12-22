@@ -1,7 +1,8 @@
-import { Schema } from "mongoose";
-import type { AssetDoc } from "@/modules/assets/types";
+import "server-only";
 
-export const assetSchema = new Schema<AssetDoc>({
+import { Schema } from "mongoose";
+
+export const AssetSchema = new Schema({
   fileName: { type: String, required: true, trim: true },
   size: { type: Number, required: true, min: 0 },
   url: { type: String, required: true, trim: true },

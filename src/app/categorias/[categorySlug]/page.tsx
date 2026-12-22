@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import { getCategoryConfigByUrlOrNotFound } from "@/modules/media-category/services";
 import { getFiltersByStructure } from "@/modules/media-structure/services";
 import { MediaFilters, MediaList } from "@/modules/media/components";
-import { getMediasViewByCategory } from "@/modules/media/services";
+import { getMediaListViewByCategory } from "@/modules/media/services";
 
 type Props = {
   params: Promise<{ categorySlug: string }>;
@@ -16,7 +16,7 @@ export default async function CategoryPage({ params }: Props) {
 
   const [fResponse, mResponse] = await Promise.all([
     getFiltersByStructure(category.structure),
-    getMediasViewByCategory(category.key),
+    getMediaListViewByCategory(category.key),
   ]);
 
   if (!fResponse.ok || !mResponse.ok) {
