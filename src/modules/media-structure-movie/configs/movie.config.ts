@@ -12,5 +12,6 @@ export const MOVIE_CONFIG: StructureConfig = {
     "theme",
   ],
   categories: ["live-action-movie"],
+
   createForm: CreateMovieForm,
 };

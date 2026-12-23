@@ -11,6 +11,7 @@ import { mediaRepository } from "@/modules/media/repository";
 import { generateCustomSlug } from "@/shared/utils";
 import { CATEGORIES_CONFIG } from "@/modules/media-category/configs";
 import { storageAsset } from "@/modules/assets/services";
+import { STRUCTURES_CONFIG } from "@/modules/media-structure/configs";
 
 export async function createMediaService(
   input: CreateMediaInput,
@@ -23,6 +24,7 @@ export async function createMediaService(
 
   const slug = generateCustomSlug(input.title, release.year);
   const category = CATEGORIES_CONFIG[input.category];
+  const structure = STRUCTURES_CONFIG[category.structure];
   const url = `${category.url}/${slug}`;
 
   const cResponse = await storageAsset({
