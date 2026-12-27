@@ -21,8 +21,10 @@ export async function MediaFilters({ structure }: Props) {
   return (
     <aside>
       <form method="GET">
-        <input type="search" name="search" placeholder="Pesquisar..." />
-
+        <div>
+          <input type="search" name="search" placeholder="Pesquisar..." />
+          <button type="submit">OK</button>
+        </div>
         {filters.map((filter) => (
           <MediaFilter key={filter.code} {...filter} />
         ))}
