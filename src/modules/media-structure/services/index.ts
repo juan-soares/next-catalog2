@@ -1,1 +1,1 @@
-export * from "./get-filters-by-structure.service";
+export * from "./get-structure-filters.service";

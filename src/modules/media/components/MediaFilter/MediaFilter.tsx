@@ -1,15 +1,15 @@
-import type { MediaViewFilter } from "@/modules/media/types";
+import type { MediaFilterView } from "@/modules/media/types";
 
-export function MediaFilter({ legend, fieldName, options }: MediaViewFilter) {
+export function MediaFilter({ title, code, values }: MediaFilterView) {
   return (
     <fieldset>
-      <legend>{legend}</legend>
+      <legend>{title}</legend>
 
-      {options.map(({ value, label }) => (
-        <label key={value}>
-          <input type="checkbox" name={fieldName} value={value} />
-          {label}
-        </label>
+      {values.map(({ id, label }) => (
+        <div key={id}>
+          <input id={id} type="checkbox" name={`${code}Ids`} />
+          <label htmlFor={id}>{label}</label>
+        </div>
       ))}
     </fieldset>
   );

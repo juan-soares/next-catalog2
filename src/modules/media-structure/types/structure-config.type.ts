@@ -1,11 +1,6 @@
-import { ComponentType } from "react";
-
 import type { AttributeTypeCode } from "@/modules/attribute/types";
-import type { CategoryKey } from "@/modules/media-category/types";
 
 export type StructureConfig = {
-  categories: CategoryKey[];
+  categories: string[];
   filters: AttributeTypeCode[];
-
-  createForm: ComponentType<{ category: CategoryKey }>;
 };

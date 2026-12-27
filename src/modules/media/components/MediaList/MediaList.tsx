@@ -1,20 +1,21 @@
 import type { MediaListItemView } from "@/modules/media/types";
-
 import { MediaCard } from "@/modules/media/components";
+import { EmptyList } from "@/shared/components";
 
 type Props = {
   list: MediaListItemView[];
+  baseUrl: string;
 };
 
-export function MediaList({ list }: Props) {
+export function MediaList({ list, baseUrl }: Props) {
   return (
     <div>
       {list.length === 0 ? (
-        <p>Sem resultados.</p>
+        <EmptyList baseUrl={baseUrl} />
       ) : (
         <ul>
-          {list.map((media) => (
-            <MediaCard key={media.id} {...media} />
+          {list.map((item) => (
+            <MediaCard key={item.id} {...item} />
           ))}
         </ul>
       )}

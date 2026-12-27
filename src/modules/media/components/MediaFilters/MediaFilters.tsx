@@ -1,24 +1,30 @@
-import type { MediaViewFilter } from "@/modules/media/types";
+import type { StructureKey } from "@/modules/media-structure/types";
 
+import { redirect } from "next/navigation";
+
+import { getStructureFilters } from "@/modules/media-structure/services";
 import { MediaFilter } from "@/modules/media/components";
 
 type Props = {
-  filters: MediaViewFilter[];
+  structure: StructureKey;
 };
 
-export function MediaFilters({ filters }: Props) {
+export async function MediaFilters({ structure }: Props) {
+  const response = await getStructureFilters(structure);
+
+  if (!response.ok) {
+    redirect("/error");
+  }
+
+  const filters = response.data;
+
   return (
     <aside>
-      <h2>Filtros</h2>
-
       <form method="GET">
-        <div>
-          <input type="search" placeholder="Pesquisar..." name="q" />
-          <button type="submit">OK</button>
-        </div>
+        <input type="search" name="search" placeholder="Pesquisar..." />
 
         {filters.map((filter) => (
-          <MediaFilter key={filter.fieldName} {...filter} />
+          <MediaFilter key={filter.code} {...filter} />
         ))}
 
         <button type="submit">Filtrar</button>

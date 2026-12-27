@@ -1,16 +1,22 @@
 import type { AssetImageView } from "@/modules/assets/types";
+import type { AttributeType, AttributeView } from "@/modules/attribute/types";
 
-export type MediaView = {
+export type MediaListItemView = Pick<
+  MediaDetailsView,
+  "id" | "url" | "title" | "release" | "cover"
+>;
+
+export type MediaDetailsView = {
   id: string;
   url: string;
-
   title: string;
-  translatedTitle: string | null;
   release: {
     date: string;
     year: number;
   };
-  synopsis: string;
-
   cover: AssetImageView;
+};
+
+export type MediaFilterView = AttributeType & {
+  values: AttributeView[];
 };

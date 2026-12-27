@@ -1,17 +1,14 @@
 import type { StructureConfig } from "@/modules/media-structure/types";
-import { CreateMovieForm } from "@/modules/media-structure-movie/components";
 
 export const MOVIE_CONFIG: StructureConfig = {
+  categories: ["live-action-movie", "animation-movie"],
   filters: [
     "language",
     "universe",
     "edition",
+    "mode",
     "gameplay",
     "genre",
-    "mode",
     "theme",
   ],
-  categories: ["live-action-movie"],
-
-  createForm: CreateMovieForm,
 };
