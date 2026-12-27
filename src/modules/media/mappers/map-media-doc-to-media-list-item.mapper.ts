@@ -2,17 +2,14 @@ import type { MediaDoc, MediaListItemView } from "@/modules/media/types";
 
 export function mapMediaDocToMediaListItem(doc: MediaDoc): MediaListItemView {
   return {
-    id: "",
-    url: "",
-    release: {
-      date: "",
-      year: 0,
-    },
-    title: "",
+    id: doc._id.toString(),
+    url: doc.url,
+    releaseYear: doc.releaseYear,
+    title: doc.title,
     cover: {
-      id: "",
-      alt: "",
-      src: "",
+      id: doc.cover.fileName,
+      alt: `Capa da mídia ${doc.title}`,
+      src: doc.cover.url,
     },
   };
 }

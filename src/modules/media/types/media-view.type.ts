@@ -3,17 +3,15 @@ import type { AttributeType, AttributeView } from "@/modules/attribute/types";
 
 export type MediaListItemView = Pick<
   MediaDetailsView,
-  "id" | "url" | "title" | "release" | "cover"
+  "id" | "url" | "title" | "releaseYear" | "cover"
 >;
 
 export type MediaDetailsView = {
   id: string;
   url: string;
   title: string;
-  release: {
-    date: string;
-    year: number;
-  };
+  releaseDate: string;
+  releaseYear: number;
   cover: AssetImageView;
 };
 
