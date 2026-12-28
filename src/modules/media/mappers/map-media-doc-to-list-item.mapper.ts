@@ -14,7 +14,7 @@ export function mapMediaDocToListItem(doc: MediaDoc): MediaListItem {
     cover: {
       id: doc.cover.fileName,
       src: doc.cover.url,
-      alt: `Capa da mídia ${doc.cover.title}.`,
+      alt: `Capa da mídia ${doc.title}.`,
     },
   };
 }
