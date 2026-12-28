@@ -10,6 +10,11 @@ export function MediaBaseFields() {
         </div>
 
         <div>
+          <label htmlFor="translatedTitle">Título Traduzido</label>
+          <input type="text" id="translatedTitle" name="translatedTitle" />
+        </div>
+
+        <div>
           <label htmlFor="releaseDate">Lançamento</label>
           <input type="date" id="releaseDate" name="releaseDate" required />
         </div>
