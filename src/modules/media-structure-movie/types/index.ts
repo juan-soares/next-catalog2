@@ -1,3 +1,0 @@
-export type * from "./movie-category-key.type";
-
-export type * from "./movie-data.type";

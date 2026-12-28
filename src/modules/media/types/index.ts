@@ -3,3 +3,6 @@ export type * from "./media-structure-config.type";
 
 export type * from "./media-input.type";
 export type * from "./media-data.type";
+export type * from "./media-doc.type";
+
+export type * from "./media-list-item.type";

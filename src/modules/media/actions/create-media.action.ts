@@ -6,6 +6,7 @@ import { mapMediaInputToData } from "@/modules/media/mappers";
 import { storageAsset } from "@/modules/assets/services";
 import { generateCustomSlug } from "@/shared/utils";
 import { CATEGORIES_CONFIG } from "@/modules/category/configs";
+import { createMediaService } from "@/modules/media/services";
 
 export async function createMediaAction(
   _prevState: ActionResponse,
@@ -54,10 +55,19 @@ export async function createMediaAction(
       },
     });
 
+    const response = await createMediaService(data);
+
+    if (!response.ok) {
+      return {
+        status: "error",
+        message: response.message,
+      };
+    }
+
     return {
       status: "success",
       message: "Mídia criada com sucesso!",
-      redirectTo: "",
+      redirectTo: response.data.url,
     };
   } catch (error) {
     console.error("Erro inesperado em [createMediaAction]: ", error);
