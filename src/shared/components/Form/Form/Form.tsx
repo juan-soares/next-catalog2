@@ -4,7 +4,7 @@ import React from "react";
 
 import type { ActionResponse } from "@/shared/types";
 
-import { FeedbackModal } from "@/shared/components";
+import { FeedbackModal, FormSubmitBtn } from "@/shared/components";
 import { useFormFeedbackModal } from "@/shared/hooks";
 
 type Props = {
@@ -24,9 +24,7 @@ export function Form({ action, children }: Props) {
       <form action={formAction}>
         {children}
 
-        <button type="submit" disabled={isPending}>
-          {isPending ? "Salvando" : "Salvar"}
-        </button>
+        <FormSubmitBtn isPending={isPending} />
       </form>
 
       {isModalOpen && <FeedbackModal status={state} onClose={handleClose} />}

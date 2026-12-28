@@ -1,3 +1,3 @@
-import type { MovieCategoryKey } from "@/modules/media-structure-movie/types";
+import { CATEGORIES_KEY_LIST_CONFIG } from "@/modules/category/configs";
 
-export type CategoryKey = MovieCategoryKey;
+export type CategoryKey = (typeof CATEGORIES_KEY_LIST_CONFIG)[number];

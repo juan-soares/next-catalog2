@@ -1,7 +1,7 @@
 import type { MediaDoc, MediaListItemView } from "@/modules/media/types";
 
 export function mapMediaDocToMediaListItem(doc: MediaDoc): MediaListItemView {
-  return {
+  const base = {
     id: doc._id.toString(),
     url: doc.url,
     releaseYear: doc.releaseYear,
@@ -11,5 +11,9 @@ export function mapMediaDocToMediaListItem(doc: MediaDoc): MediaListItemView {
       alt: `Capa da mídia ${doc.title}`,
       src: doc.cover.url,
     },
+  };
+
+  return {
+    ...base,
   };
 }
