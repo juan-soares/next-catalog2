@@ -2,7 +2,7 @@ import "server-only";
 
 import type { StructureKey } from "@/modules/media-structure/types";
 import type { ServiceResponse } from "@/shared/types";
-import type { MediaFilterView } from "@/modules/media/types";
+import type { MediaFilterView } from "@/modules/media-old/types";
 
 import { STRUCTURES_CONFIG } from "@/modules/media-structure/configs";
 import { getAttributeListView } from "@/modules/attribute/services";

@@ -1,43 +1,15 @@
-import type { StructureKey } from "@/modules/media-structure/types";
+import type { CategoryConfig } from "@/modules/category/types";
 
 import { Form } from "@/shared/components";
+import { MediaBaseFields } from "@/modules/media-base/components";
 import { createMediaAction } from "@/modules/media/actions";
 
-type Props = {
-  structure: StructureKey;
-};
+type Props = Pick<CategoryConfig, "key" | "structure">;
 
-export function CreateMediaForm({ structure }: Props) {
+export function CreateMediaForm({ key, structure }: Props) {
   return (
     <Form action={createMediaAction}>
-      <fieldset>
-        <legend>Informações Gerais</legend>
-
-        <div>
-          <label htmlFor="title">Título</label>
-          <input type="text" id="title" name="title" required />
-        </div>
-
-        <div>
-          <label htmlFor="releaseDate">Lançamento</label>
-          <input type="date" id="releaseDate" name="releaseDate" required />
-        </div>
-      </fieldset>
-
-      <fieldset>
-        <legend>Recursos</legend>
-
-        <div>
-          <label htmlFor="cover">Capa</label>
-          <input
-            type="file"
-            id="cover"
-            name="cover"
-            accept="image/jpeg"
-            required
-          />
-        </div>
-      </fieldset>
+      <MediaBaseFields />
     </Form>
   );
 }
