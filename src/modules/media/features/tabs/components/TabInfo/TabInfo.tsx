@@ -1,3 +1,5 @@
+import { FranchiseCard } from "@/modules/franchise/components";
+import type { FranchiseView } from "@/modules/franchise/types";
 import type { MediaDetails } from "@/modules/media/types";
 
 import {
@@ -21,8 +23,9 @@ type Props = Pick<
   | "universes"
   | "genres"
   | "themes"
-  | "mostRecentFranchise"
->;
+> & {
+  franchises: FranchiseView[];
+};
 
 export function TabInfo({
   structure,
@@ -33,7 +36,7 @@ export function TabInfo({
   universes,
   genres,
   themes,
-  mostRecentFranchise,
+  franchises,
 }: Props) {
   return (
     <section>
@@ -117,10 +120,14 @@ export function TabInfo({
         <div>
           <dt>
             <ClapperboardIcon />
-            Franquias
+            Franquias Relacionadas
           </dt>
 
-          <dd>{}</dd>
+          <dd>
+            {franchises.map((franchise) => (
+              <FranchiseCard key={franchise.id} {...franchise} />
+            ))}
+          </dd>
         </div>
       </dl>
     </section>
