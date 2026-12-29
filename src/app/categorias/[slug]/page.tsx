@@ -1,8 +1,8 @@
 import { redirect } from "next/navigation";
 
 import { getCategoryConfigByUrlOrNotFound } from "@/modules/category/services";
-import { MediaFilters, MediaList } from "@/modules/media-old/components";
-import { getMediaViewListByCategory } from "@/modules/media-old/services";
+import { MediaFilters, MediaList } from "@/modules/media/components";
+import { getMediaListByCategory } from "@/modules/media/services";
 import { AddNewItemLink } from "@/shared/components";
 
 type Props = {
@@ -14,7 +14,7 @@ export default async function CategoryPage({ params }: Props) {
 
   const category = await getCategoryConfigByUrlOrNotFound(slug);
 
-  const response = await getMediaViewListByCategory(category.key);
+  const response = await getMediaListByCategory(category.key);
 
   if (!response.ok) {
     redirect("/error");

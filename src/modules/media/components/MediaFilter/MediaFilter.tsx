@@ -1,6 +1,6 @@
-import type { MediaFilterView } from "@/modules/media-old/types";
+import type { MediaFilter } from "@/modules/media/types";
 
-export function MediaFilter({ title, code, values }: MediaFilterView) {
+export function MediaFilter({ title, code, values }: MediaFilter) {
   return (
     <fieldset>
       <legend>{title}</legend>

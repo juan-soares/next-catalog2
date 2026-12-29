@@ -1,16 +1,16 @@
-import type { StructureKey } from "@/modules/media-structure/types";
+import type { MediaStructureKey } from "@/modules/media/types";
 
 import { redirect } from "next/navigation";
 
-import { getStructureFilters } from "@/modules/media-structure/services";
-import { MediaFilter } from "@/modules/media-old/components";
+import { getMediaFiltersByStructure } from "@/modules/media/services";
+import { MediaFilter } from "@/modules/media/components";
 
 type Props = {
-  structure: StructureKey;
+  structure: MediaStructureKey;
 };
 
 export async function MediaFilters({ structure }: Props) {
-  const response = await getStructureFilters(structure);
+  const response = await getMediaFiltersByStructure(structure);
 
   if (!response.ok) {
     redirect("/error");

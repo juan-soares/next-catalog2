@@ -1,9 +1,9 @@
-import type { MediaListItemView } from "@/modules/media-old/types";
-import { MediaCard } from "@/modules/media-old/components";
+import type { MediaListItem } from "@/modules/media/types";
+import { MediaCard } from "@/modules/media/components";
 import { EmptyList } from "@/shared/components";
 
 type Props = {
-  list: MediaListItemView[];
+  list: MediaListItem[];
   baseUrl: string;
 };
 
