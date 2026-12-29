@@ -26,6 +26,7 @@ export function CreateMediaForm({
   const universes = attributes.filter(({ type }) => type === "universe");
   const genres = attributes.filter(({ type }) => type === "genre");
   const themes = attributes.filter(({ type }) => type === "theme");
+  const resolutions = attributes.filter(({ type }) => type === "resolution");
 
   return (
     <Form action={createMediaAction}>
@@ -36,7 +37,11 @@ export function CreateMediaForm({
         themes={themes}
         franchises={franchises}
       />
-      <StructureFields category={categoryKey} structure={structure} />
+      <StructureFields
+        category={categoryKey}
+        structure={structure}
+        resolutions={resolutions}
+      />
     </Form>
   );
 }

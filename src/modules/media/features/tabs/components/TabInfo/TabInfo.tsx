@@ -23,6 +23,7 @@ type Props = Pick<
   | "universes"
   | "genres"
   | "themes"
+  | "resolutions"
 > & {
   franchises: FranchiseView[];
 };
@@ -36,6 +37,7 @@ export function TabInfo({
   universes,
   genres,
   themes,
+  resolutions,
   franchises,
 }: Props) {
   return (
@@ -86,7 +88,7 @@ export function TabInfo({
               Resoluções
             </dt>
 
-            <dd>{}</dd>
+            <dd>{resolutions.map(({ label }) => label).join(", ")}</dd>
           </div>
         )}
 

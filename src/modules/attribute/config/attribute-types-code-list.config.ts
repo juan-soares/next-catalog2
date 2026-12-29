@@ -6,4 +6,5 @@ export const ATTRIBUTE_TYPES_CODE_LIST = [
   "edition",
   "mode",
   "gameplay",
+  "resolution",
 ] as const;

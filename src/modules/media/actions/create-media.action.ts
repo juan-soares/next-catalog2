@@ -18,6 +18,7 @@ export async function createMediaAction(
     const universeIds = formData.getAll("universeIds");
     const genreIds = formData.getAll("genreIds");
     const themeIds = formData.getAll("themeIds");
+    const resolutionIds = formData.getAll("resolutionIds");
 
     const zod = mediaInputSchema.safeParse({
       ...form,
@@ -25,6 +26,7 @@ export async function createMediaAction(
       universeIds,
       genreIds,
       themeIds,
+      resolutionIds,
     });
 
     if (!zod.success) {

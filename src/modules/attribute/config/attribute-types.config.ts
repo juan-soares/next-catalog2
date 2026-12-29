@@ -45,4 +45,10 @@ export const ATTRIBUTE_TYPES_CONFIG = {
     title: "Gameplays",
     singularTitle: "Gameplay",
   },
+
+  resolution: {
+    code: "resolution",
+    title: "Resoluções",
+    singularTitle: "Resolução",
+  },
 } satisfies Record<AttributeTypeCode, AttributeType>;

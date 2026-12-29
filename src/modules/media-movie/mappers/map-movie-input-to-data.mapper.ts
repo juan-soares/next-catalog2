@@ -1,6 +1,7 @@
 import type { MovieData, MovieInput } from "@/modules/media-movie/types";
 
 import { mapMediaBaseInputToData } from "@/modules/media-base/mappers";
+import { Types } from "mongoose";
 
 type Props = {
   input: MovieInput;
@@ -18,5 +19,7 @@ export function mapMovieInputToMovieData({
     ...mapMediaBaseInputToData({ input, identifiers }),
     structure: "movie",
     category: input.category,
+
+    resolutionIds: input.resolutionIds.map((id) => new Types.ObjectId(id)),
   };
 }

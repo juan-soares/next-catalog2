@@ -13,6 +13,12 @@ const MovieSchema = new Schema<MovieData>(
       enum: MOVIE_CONFIG.categories,
       required: true,
     },
+
+     resolutionIdIds: {
+          type: [Schema.Types.ObjectId],
+          ref: "Attribute",
+          required: true,
+        },
   },
   {
     _id: false,
