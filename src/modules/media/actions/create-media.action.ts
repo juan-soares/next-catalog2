@@ -53,6 +53,7 @@ export async function createMediaAction(
         releaseDate,
         releaseYear,
         url,
+        slug,
         cover,
       },
     });

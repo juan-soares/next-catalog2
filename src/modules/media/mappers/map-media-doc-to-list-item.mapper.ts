@@ -3,6 +3,7 @@ import type { MediaDoc, MediaListItem } from "@/modules/media/types";
 export function mapMediaDocToListItem(doc: MediaDoc): MediaListItem {
   return {
     id: doc._id.toString(),
+    slug: doc.slug,
     url: doc.url,
     category: doc.category,
     structure: doc.structure,

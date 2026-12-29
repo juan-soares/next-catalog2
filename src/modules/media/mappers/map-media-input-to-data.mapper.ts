@@ -4,7 +4,10 @@ import { mapMovieInputToMovieData } from "@/modules/media-movie/mappers";
 
 type Props = {
   input: MediaInput;
-  identifiers: Pick<MediaData, "releaseDate" | "releaseYear" | "url" | "cover">;
+  identifiers: Pick<
+    MediaData,
+    "slug" | "releaseDate" | "releaseYear" | "url" | "cover"
+  >;
 };
 
 export function mapMediaInputToData({ input, identifiers }: Props): MediaData {

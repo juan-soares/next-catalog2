@@ -7,6 +7,7 @@ import { AssetSchema } from "@/modules/assets/models";
 
 const MediaBaseSchema = new Schema<MediaBaseData>(
   {
+    slug: { type: String, required: true },
     url: { type: String, required: true },
 
     title: { type: String, required: true },

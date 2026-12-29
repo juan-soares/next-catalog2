@@ -1,9 +1,10 @@
 import type { AssetImageView } from "@/modules/assets/types";
 import type { CategoryKey } from "@/modules/category/types";
-import type { MediaStructureKey } from "./media-structure-key.type";
+import type { MediaStructureKey } from "@/modules/media/types";
 
 export type MediaListItem = {
   id: string;
+  slug: string;
   url: string;
   category: CategoryKey;
   structure: MediaStructureKey;

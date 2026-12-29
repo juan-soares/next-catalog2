@@ -4,7 +4,7 @@ type Props = {
   input: MediaBaseInput;
   identifiers: Pick<
     MediaBaseData,
-    "releaseDate" | "releaseYear" | "url" | "cover"
+    "slug" | "releaseDate" | "releaseYear" | "url" | "cover"
   >;
 };
 
@@ -13,6 +13,7 @@ export function mapMediaBaseInputToData({
   identifiers,
 }: Props): MediaBaseData {
   return {
+    slug: identifiers.slug,
     url: identifiers.url,
     title: input.title,
     translatedTitle: input.translatedTitle,

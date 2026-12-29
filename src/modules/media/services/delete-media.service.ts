@@ -20,6 +20,18 @@ export async function deleteMediaService(
       };
     }
 
+    const coverResponse = await deleteAssetDirectory({
+      identifier: "medias",
+      parentSlug: doc.slug,
+    });
+
+    if (!coverResponse.ok) {
+      return {
+        ok: false,
+        message: coverResponse.message,
+      };
+    }
+
     return {
       ok: true,
       data: mapMediaDocToListItem(doc),
