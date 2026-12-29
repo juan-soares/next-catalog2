@@ -5,9 +5,12 @@ import { MediaBaseFields } from "@/modules/media-base/components";
 import { createMediaAction } from "@/modules/media/actions";
 import { MEDIA_STRUCTURES_CONFIG } from "@/modules/media/configs";
 
-type Props = Pick<CategoryConfig, "key" | "structure">;
+type Props = {
+  categoryKey: CategoryConfig["key"];
+  structure: CategoryConfig["structure"];
+};
 
-export function CreateMediaForm({ key: categoryKey, structure }: Props) {
+export function CreateMediaForm({ categoryKey, structure }: Props) {
   const StructureFields = MEDIA_STRUCTURES_CONFIG[structure].fields;
 
   return (

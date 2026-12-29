@@ -3,7 +3,7 @@ import "server-only";
 import type { FindMediaDocProps, MediaDoc } from "@/modules/media/types";
 
 import { connectToMongoDB } from "@/shared/libs/mongoose";
-import { MediaModel } from "@/modules/media/models";
+import { MediaBaseModel } from "@/modules/media-base/models";
 
 export async function listMedias({
   filters = {},
@@ -11,5 +11,5 @@ export async function listMedias({
 }: FindMediaDocProps): Promise<MediaDoc[]> {
   await connectToMongoDB();
 
-  return MediaModel.find(filters).sort(sortBy).lean();
+  return MediaBaseModel.find(filters).sort(sortBy).lean<MediaDoc[]>();
 }

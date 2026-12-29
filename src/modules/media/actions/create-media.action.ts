@@ -20,7 +20,9 @@ export async function createMediaAction(
     if (!zod.success) {
       return {
         status: "error",
-        message: "Erro na validação do formulário",
+        message: `Erro ao validar o formulário: ${zod.error.issues
+          .map((issue) => issue.message)
+          .join(" ")}`,
       };
     }
 

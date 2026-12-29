@@ -4,19 +4,13 @@ import { Schema } from "mongoose";
 
 import type { MovieData } from "@/modules/media-movie/types";
 import { MOVIE_CONFIG } from "@/modules/media-movie/configs";
-import { MediaModel } from "@/modules/media/models";
+import { MediaBaseModel } from "@/modules/media-base/models";
 
 const MovieSchema = new Schema<MovieData>(
   {
     category: {
       type: String,
       enum: MOVIE_CONFIG.categories,
-      required: true,
-    },
-
-    structure: {
-      type: String,
-      enum: ["movie"],
       required: true,
     },
   },
@@ -26,5 +20,5 @@ const MovieSchema = new Schema<MovieData>(
 );
 
 export const MovieModel =
-  MediaModel.discriminators?.Movie ??
-  MediaModel.discriminator<MovieData>("Movie", MovieSchema, "movie");
+  MediaBaseModel.discriminators?.Movie ??
+  MediaBaseModel.discriminator<MovieData>("Movie", MovieSchema, "movie");

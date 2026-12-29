@@ -14,7 +14,10 @@ export default async function CreateMediaPage({ params }: Props) {
     <div>
       <h1>Adicionar {category.singularTitle}</h1>
 
-      <CreateMediaForm {...category} />
+      <CreateMediaForm
+        categoryKey={category.key}
+        structure={category.structure}
+      />
     </div>
   );
 }
