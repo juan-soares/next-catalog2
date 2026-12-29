@@ -33,6 +33,43 @@ export function MediaBaseFields() {
             required
           />
         </div>
+
+        <div>
+          <label htmlFor="trailer">Trailer</label>
+          <input type="file" id="trailer" name="trailer" accept="video/mp4" />
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Status</legend>
+
+        <div>
+          <label>Adquirido</label>
+
+          <label>
+            <input type="radio" name="acquired" value="false" defaultChecked />
+            Não
+          </label>
+
+          <label>
+            <input type="radio" name="acquired" value="true" />
+            Sim
+          </label>
+        </div>
+
+        <div>
+          <label>Consumido</label>
+
+          <label>
+            <input type="radio" name="consumed" value="false" defaultChecked />
+            Não
+          </label>
+
+          <label>
+            <input type="radio" name="consumed" value="true" />
+            Sim
+          </label>
+        </div>
       </fieldset>
     </div>
   );

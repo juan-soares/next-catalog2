@@ -6,7 +6,7 @@ type Props = {
   input: MovieInput;
   identifiers: Pick<
     MovieData,
-    "slug" | "releaseDate" | "releaseYear" | "url" | "cover"
+    "slug" | "releaseDate" | "releaseYear" | "url" | "cover" | "trailer"
   >;
 };
 

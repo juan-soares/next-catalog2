@@ -4,7 +4,7 @@ type Props = {
   input: MediaBaseInput;
   identifiers: Pick<
     MediaBaseData,
-    "slug" | "releaseDate" | "releaseYear" | "url" | "cover"
+    "slug" | "releaseDate" | "releaseYear" | "url" | "cover" | "trailer"
   >;
 };
 
@@ -15,10 +15,18 @@ export function mapMediaBaseInputToData({
   return {
     slug: identifiers.slug,
     url: identifiers.url,
+
     title: input.title,
     translatedTitle: input.translatedTitle,
+    synopsis: input.synopsis,
+
     releaseDate: identifiers.releaseDate,
     releaseYear: identifiers.releaseYear,
+
     cover: identifiers.cover,
+    trailer: identifiers.trailer,
+
+    acquired: input.acquired,
+    consumed: input.consumed,
   };
 }

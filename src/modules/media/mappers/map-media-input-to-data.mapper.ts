@@ -6,7 +6,7 @@ type Props = {
   input: MediaInput;
   identifiers: Pick<
     MediaData,
-    "slug" | "releaseDate" | "releaseYear" | "url" | "cover"
+    "slug" | "releaseDate" | "releaseYear" | "url" | "cover" | "trailer"
   >;
 };
 

@@ -6,9 +6,14 @@ export type MediaBaseData = {
 
   title: string;
   translatedTitle: string | null;
+  synopsis: string;
 
   releaseDate: Date;
   releaseYear: number;
 
   cover: AssetData;
+  trailer: AssetData | null;
+
+  acquired: boolean;
+  consumed: boolean;
 };

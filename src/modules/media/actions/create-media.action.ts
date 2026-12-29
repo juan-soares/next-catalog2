@@ -47,6 +47,26 @@ export async function createMediaAction(
 
     const cover = coverResponse.data;
 
+    let trailer = null;
+
+    if (zod.data.trailer) {
+      const response = await storageAsset({
+        file: zod.data.trailer,
+        fileName: "trailer",
+        identifier: "medias",
+        parentSlug: slug,
+      });
+
+      if (!response.ok) {
+        return {
+          status: "error",
+          message: response.message,
+        };
+      }
+
+      trailer = response.data;
+    }
+
     const data = mapMediaInputToData({
       input: zod.data,
       identifiers: {
@@ -55,6 +75,7 @@ export async function createMediaAction(
         url,
         slug,
         cover,
+        trailer,
       },
     });
 

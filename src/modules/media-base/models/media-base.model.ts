@@ -12,14 +12,13 @@ const MediaBaseSchema = new Schema<MediaBaseData>(
 
     title: { type: String, required: true },
     translatedTitle: { type: String, default: null },
+    synopsis: { type: String, required: true },
 
     releaseDate: { type: Date, required: true },
     releaseYear: { type: Number, required: true },
 
-    cover: {
-      type: AssetSchema,
-      required: true,
-    },
+    cover: { type: AssetSchema, required: true },
+    trailer: { type: AssetSchema, default: null },
   },
   {
     timestamps: true,

@@ -25,8 +25,6 @@ export default async function MediaPage({ params, searchParams }: Props) {
 
   const media = response.data;
 
-  console.log(media);
-
   return (
     <div>
       <MediaHero {...media} />

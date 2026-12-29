@@ -14,4 +14,7 @@ export type MediaListItem = {
   releaseDate: string;
   releaseYear: number;
   cover: AssetImageView;
+
+  acquired: boolean;
+  consumed: boolean;
 };

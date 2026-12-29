@@ -6,16 +6,29 @@ import { FormDeleteBtn, FormEditBtn } from "@/shared/components";
 
 type Props = Pick<
   MediaDetails,
-  "id" | "url" | "cover" | "title" | "translatedTitle" | "releaseYear"
+  | "id"
+  | "url"
+  | "cover"
+  | "trailer"
+  | "title"
+  | "translatedTitle"
+  | "releaseYear"
+  | "synopsis"
+  | "acquired"
+  | "consumed"
 >;
 
 export function MediaHero({
   id,
   url,
   cover,
+  trailer,
   title,
   translatedTitle,
   releaseYear,
+  synopsis,
+  acquired,
+  consumed,
 }: Props) {
   return (
     <header>
@@ -24,18 +37,29 @@ export function MediaHero({
       </div>
 
       <div>
-        <video />
+        {trailer && (
+          <video src={trailer.src} autoPlay loop muted controls playsInline />
+        )}
 
         <div>
-          <FormEditBtn id={id} url={url} />
-          <FormDeleteBtn deleteAction={deleteMediaAction} id={id} />
-        </div>
+          <div>
+            <FormEditBtn id={id} url={url} />
+            <FormDeleteBtn deleteAction={deleteMediaAction} id={id} />
+          </div>
 
-        <div>
-          <h1>{title}</h1>
-          <h2>{translatedTitle}</h2>
+          <div>
+            <h1>{title}</h1>
+            <h2>{translatedTitle}</h2>
 
-          <span>{releaseYear}</span>
+            <span>{releaseYear}</span>
+
+            <p>{synopsis}</p>
+
+            <div>
+              <button>{acquired ? "Adquirido" : "Adquirir"}</button>
+              <button>{consumed ? "Consumido" : "Consumir"}</button>
+            </div>
+          </div>
         </div>
       </div>
     </header>
