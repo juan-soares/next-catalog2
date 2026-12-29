@@ -7,5 +7,7 @@ export const MOVIE_CONFIG: MediaStructureConfig = {
   filters: [],
   populate: [],
 
+  tabs: ["info"],
+
   fields: MovieFields,
 };

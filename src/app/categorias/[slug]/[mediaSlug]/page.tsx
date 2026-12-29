@@ -1,16 +1,20 @@
 import { notFound } from "next/navigation";
-import { MediaDetails } from "@/modules/media/components";
 import { getMediaDetailsByUrl } from "@/modules/media/services";
 import { getCategoryConfigByUrlOrNotFound } from "@/modules/category/services";
+import { CurrentTab } from "@/modules/media/features/tabs/components";
+import { getCurrentTabByParam } from "@/modules/media/features/tabs/services";
 
 type Props = {
   params: Promise<{ slug: string; mediaSlug: string }>;
+  searchParams: Promise<{ tab?: string }>;
 };
 
-export default async function MediaPage({ params }: Props) {
+export default async function MediaPage({ params, searchParams }: Props) {
   const { slug: categorySlug, mediaSlug } = await params;
+  const { tab } = await searchParams;
 
   const category = await getCategoryConfigByUrlOrNotFound(categorySlug);
+  const currentTab = await getCurrentTabByParam(tab);
 
   const response = await getMediaDetailsByUrl(`${category.url}/${mediaSlug}`);
 
@@ -22,7 +26,7 @@ export default async function MediaPage({ params }: Props) {
 
   return (
     <div>
-      <MediaDetails media={media} />
+      <CurrentTab current={currentTab} media={media} />
     </div>
   );
 }

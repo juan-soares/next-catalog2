@@ -5,5 +5,3 @@ export * from "./MediaFilter";
 export * from "./MediaFilters";
 
 export * from "./CreateMediaForm";
-
-export * from "./MediaDetails";
