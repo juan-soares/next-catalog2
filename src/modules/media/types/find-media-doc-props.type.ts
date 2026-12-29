@@ -9,6 +9,7 @@ export type FindMediaDocProps = {
   };
 
   filters?: {
+    url?: string;
     category?: CategoryKey;
   };
 };
