@@ -24,7 +24,7 @@ export async function getMediaDetailsByUrl(
       data: mapMediaPopulatedToDetails(doc),
     };
   } catch (error) {
-    console.error("Erro inesperado em []: ", error);
+    console.error("Erro inesperado em [getMediaDetailsByUrl]: ", error);
 
     return {
       ok: false,

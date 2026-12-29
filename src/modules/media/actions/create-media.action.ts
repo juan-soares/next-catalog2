@@ -14,8 +14,18 @@ export async function createMediaAction(
 ): Promise<ActionResponse> {
   try {
     const form = Object.fromEntries(formData.entries());
+    const languageIds = formData.getAll("languageIds");
+    const universeIds = formData.getAll("universeIds");
+    const genreIds = formData.getAll("genreIds");
+    const themeIds = formData.getAll("themeIds");
 
-    const zod = mediaInputSchema.safeParse(form);
+    const zod = mediaInputSchema.safeParse({
+      ...form,
+      languageIds,
+      universeIds,
+      genreIds,
+      themeIds,
+    });
 
     if (!zod.success) {
       return {

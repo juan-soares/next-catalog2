@@ -3,6 +3,7 @@ import type { MediaDetails } from "@/modules/media/types";
 import Image from "next/image";
 import { deleteMediaAction } from "@/modules/media/actions";
 import { FormDeleteBtn, FormEditBtn } from "@/shared/components";
+import { FranchiseCard } from "@/modules/franchise/components";
 
 type Props = Pick<
   MediaDetails,
@@ -14,6 +15,7 @@ type Props = Pick<
   | "translatedTitle"
   | "releaseYear"
   | "synopsis"
+  | "mostRecentFranchise"
   | "acquired"
   | "consumed"
 >;
@@ -27,6 +29,7 @@ export function MediaHero({
   translatedTitle,
   releaseYear,
   synopsis,
+  mostRecentFranchise,
   acquired,
   consumed,
 }: Props) {
@@ -54,6 +57,8 @@ export function MediaHero({
             <span>{releaseYear}</span>
 
             <p>{synopsis}</p>
+
+            <FranchiseCard {...mostRecentFranchise} />
 
             <div>
               <button>{acquired ? "Adquirido" : "Adquirir"}</button>

@@ -1,3 +1,3 @@
-import type { MediaDoc } from "@/modules/media/types";
+import type { MoviePopulated } from "@/modules/media-movie/types";
 
-export type MediaPopulated = MediaDoc;
+export type MediaPopulated = MoviePopulated;

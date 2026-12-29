@@ -19,6 +19,36 @@ const MediaBaseSchema = new Schema<MediaBaseData>(
 
     cover: { type: AssetSchema, required: true },
     trailer: { type: AssetSchema, default: null },
+
+    languageIds: {
+      type: [Schema.Types.ObjectId],
+      ref: "Attribute",
+      required: true,
+    },
+
+    universeIds: {
+      type: [Schema.Types.ObjectId],
+      ref: "Attribute",
+      required: true,
+    },
+
+    genreIds: {
+      type: [Schema.Types.ObjectId],
+      ref: "Attribute",
+      required: true,
+    },
+
+    themeIds: {
+      type: [Schema.Types.ObjectId],
+      ref: "Attribute",
+      required: true,
+    },
+
+    mostRecentFranchiseId: {
+      type: Schema.Types.ObjectId,
+      ref: "Franchise",
+      required: true,
+    },
   },
   {
     timestamps: true,

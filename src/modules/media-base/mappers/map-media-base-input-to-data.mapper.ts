@@ -1,4 +1,5 @@
 import type { MediaBaseData, MediaBaseInput } from "@/modules/media-base/types";
+import { Types } from "mongoose";
 
 type Props = {
   input: MediaBaseInput;
@@ -25,6 +26,13 @@ export function mapMediaBaseInputToData({
 
     cover: identifiers.cover,
     trailer: identifiers.trailer,
+
+    languageIds: input.languageIds.map((id) => new Types.ObjectId(id)),
+    universeIds: input.universeIds.map((id) => new Types.ObjectId(id)),
+    genreIds: input.genreIds.map((id) => new Types.ObjectId(id)),
+    themeIds: input.themeIds.map((id) => new Types.ObjectId(id)),
+
+    mostRecentFranchiseId: new Types.ObjectId(input.mostRecentFranchiseId),
 
     acquired: input.acquired,
     consumed: input.consumed,

@@ -1,4 +1,4 @@
 import { HydratedDocument } from "mongoose";
-import type { MediaData } from "@/modules/media/types";
+import type { MediaBaseData } from "@/modules/media-base/types";
 
-export type MediaBaseDoc = HydratedDocument<MediaData>;
+export type MediaBaseDoc = HydratedDocument<MediaBaseData>;

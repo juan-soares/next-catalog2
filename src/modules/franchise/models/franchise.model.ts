@@ -1,6 +1,6 @@
 import { model, models, Schema } from "mongoose";
 import type { FranchiseDoc } from "@/modules/franchise/types";
-import { assetSchema } from "@/modules/assets/models";
+import { AssetSchema } from "@/modules/assets/models";
 
 const franchiseSchema = new Schema<FranchiseDoc>(
   {
@@ -25,12 +25,12 @@ const franchiseSchema = new Schema<FranchiseDoc>(
     },
 
     banner: {
-      type: assetSchema,
+      type: AssetSchema,
       required: true,
     },
 
     logo: {
-      type: assetSchema,
+      type: AssetSchema,
       required: true,
     },
 

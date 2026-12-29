@@ -10,5 +10,16 @@ export async function findMedia({
 }: FindMediaDocProps): Promise<MediaPopulated | null> {
   await connectToMongoDB();
 
-  return MediaBaseModel.findOne(filters).lean<MediaPopulated>();
+  return MediaBaseModel.findOne(filters)
+    .populate("languageIds")
+    .populate("universeIds")
+    .populate("genreIds")
+    .populate("themeIds")
+    .populate({
+      path: "mostRecentFranchiseId",
+      populate: {
+        path: "parentFranchiseId",
+      },
+    })
+    .lean<MediaPopulated>();
 }
