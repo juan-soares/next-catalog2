@@ -4,6 +4,8 @@ export function mapMediaDocToListItem(doc: MediaDoc): MediaListItem {
   return {
     id: doc._id.toString(),
     url: doc.url,
+    category: doc.category,
+    structure: doc.structure,
 
     title: doc.title,
     translatedTitle: doc.translatedTitle,

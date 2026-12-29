@@ -5,6 +5,7 @@ import type { MediaListItem } from "@/modules/media/types";
 
 import { mapMediaDocToListItem } from "@/modules/media/mappers";
 import { mediaRepository } from "@/modules/media/repository";
+import { deleteAssetDirectory } from "@/modules/assets/services";
 
 export async function deleteMediaService(
   id: string,
