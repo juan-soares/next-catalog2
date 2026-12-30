@@ -12,6 +12,10 @@ export async function createMovieAction(
     const form = Object.fromEntries(formData.entries());
     const zod = createMovieSchema.safeParse({
       ...form,
+      languageIds: formData.getAll("languageIds"),
+      universeIds: formData.getAll("universeIds"),
+      genreIds: formData.getAll("genreIds"),
+      themeIds: formData.getAll("themeIds"),
       resolutionIds: formData.getAll("resolutionIds"),
     });
 

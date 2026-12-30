@@ -43,6 +43,10 @@ export async function createMovieService(
       url,
       ...rest,
       cover: coverResponse.data,
+      languageIds: input.resolutionIds.map((id) => new Types.ObjectId(id)),
+      universeIds: input.resolutionIds.map((id) => new Types.ObjectId(id)),
+      genreIds: input.resolutionIds.map((id) => new Types.ObjectId(id)),
+      themeIds: input.resolutionIds.map((id) => new Types.ObjectId(id)),
       resolutionIds: input.resolutionIds.map((id) => new Types.ObjectId(id)),
     };
 
