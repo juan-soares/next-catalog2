@@ -1,1 +1,1 @@
-export * from "./create-media.action";
+export * from "./create-movie.action";

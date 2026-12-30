@@ -59,6 +59,7 @@ export async function CreateMovieForm({ category, attributes }: Props) {
         <legend>Atributos</legend>
 
         <MediaAttributeTypeFields {...attributes.language} />
+        <MediaAttributeTypeFields {...attributes.universe} />
         <MediaAttributeTypeFields {...attributes.resolution} />
         <MediaAttributeTypeFields {...attributes.genre} />
         <MediaAttributeTypeFields {...attributes.theme} />
