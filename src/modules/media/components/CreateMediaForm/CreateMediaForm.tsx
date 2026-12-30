@@ -14,13 +14,23 @@ type Props = {
 };
 
 export function CreateMediaForm({ category, attributes, franchises }: Props) {
+  const languages = attributes.filter(({ type }) => type === "language");
+  const universes = attributes.filter(({ type }) => type === "universe");
+  const genres = attributes.filter(({ type }) => type === "genre");
+  const themes = attributes.filter(({ type }) => type === "theme");
   const resolutions = attributes.filter(({ type }) => type === "resolution");
 
   return (
     <Form action={createMediaAction}>
       <input type="hidden" name="category" value={category.key} required />
 
-      <MediaBaseInputs franchises={franchises} />
+      <MediaBaseInputs
+        languages={languages}
+        universes={universes}
+        genres={genres}
+        themes={themes}
+        franchises={franchises}
+      />
 
       {category.structure === "movie" && (
         <MovieInputs resolutions={resolutions} />

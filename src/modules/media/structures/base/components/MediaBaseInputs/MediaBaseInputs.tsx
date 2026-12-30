@@ -1,10 +1,22 @@
 import type { FranchiseView } from "@/modules/franchise";
+import type { AttributeView } from "@/modules/attribute";
+import { MediaBaseFilters } from "@/modules/media/structures/base/client";
 
 type Props = {
+  languages: AttributeView[];
+  universes: AttributeView[];
+  genres: AttributeView[];
+  themes: AttributeView[];
   franchises: FranchiseView[];
 };
 
-export function MediaBaseInputs({ franchises }: Props) {
+export function MediaBaseInputs({
+  languages,
+  universes,
+  genres,
+  themes,
+  franchises,
+}: Props) {
   return (
     <>
       <fieldset>
@@ -29,6 +41,17 @@ export function MediaBaseInputs({ franchises }: Props) {
           <label htmlFor="synopsis">Sinopse</label>
           <textarea id="synopsis" name="synopsis" required />
         </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Attributos</legend>
+
+        <MediaBaseFilters
+          languages={languages}
+          universes={universes}
+          genres={genres}
+          themes={themes}
+        />
       </fieldset>
 
       <fieldset>
