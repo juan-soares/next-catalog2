@@ -1,9 +1,14 @@
+import type { MediaListItemView } from "@/modules/media";
+
 import Image from "next/image";
 import Link from "next/link";
 
-import type { MediaListItem } from "@/modules/media/types";
-
-export function MediaCard({ url, cover, title, releaseYear }: MediaListItem) {
+export function MediaCard({
+  url,
+  cover,
+  title,
+  releaseYear,
+}: MediaListItemView) {
   return (
     <Link href={url}>
       <Image src={cover.src} alt={cover.alt} width={60} height={60} />

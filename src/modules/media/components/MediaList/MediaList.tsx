@@ -1,24 +1,29 @@
-import type { MediaListItem } from "@/modules/media/types";
-import { MediaCard } from "@/modules/media/components";
+import type { MediaListItemView } from "@/modules/media";
+
 import { EmptyList } from "@/shared/components";
+import { MediaCard } from "@/modules/media/client";
 
 type Props = {
-  list: MediaListItem[];
-  baseUrl: string;
+  list: MediaListItemView[];
+  categoryUrl: string;
 };
 
-export function MediaList({ list, baseUrl }: Props) {
+export function MediaList({ list, categoryUrl }: Props) {
+  if (list.length === 0) {
+    return (
+      <div>
+        <EmptyList baseUrl={categoryUrl} />
+      </div>
+    );
+  }
+
   return (
     <div>
-      {list.length === 0 ? (
-        <EmptyList baseUrl={baseUrl} />
-      ) : (
-        <ul>
-          {list.map((item) => (
-            <MediaCard key={item.id} {...item} />
-          ))}
-        </ul>
-      )}
+      <ul>
+        {list.map((item) => (
+          <MediaCard key={item.id} {...item} />
+        ))}
+      </ul>
     </div>
   );
 }
