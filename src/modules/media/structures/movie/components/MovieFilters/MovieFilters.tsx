@@ -16,6 +16,24 @@ export function MovieFilters({ resolutions }: Props) {
         legend="Resoluções"
         options={resolutions.map(mapAttributeViewToOptionView)}
       />
+
+      <MediaFilter
+        fieldName="acquired"
+        legend="Adquirido"
+        options={[
+          { value: "true", label: "Sim" },
+          { value: "false", label: "Não" },
+        ]}
+      />
+
+      <MediaFilter
+        fieldName="consumed"
+        legend="Visto"
+        options={[
+          { value: "true", label: "Sim" },
+          { value: "false", label: "Não" },
+        ]}
+      />
     </>
   );
 }

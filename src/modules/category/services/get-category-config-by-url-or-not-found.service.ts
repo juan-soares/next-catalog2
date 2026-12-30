@@ -1,9 +1,9 @@
-import "server-only";
-
-import type { CategoryConfig } from "@/modules/category/types";
-
 import { notFound } from "next/navigation";
-import { CATEGORIES_CONFIG_LIST } from "@/modules/category/consts";
+
+import {
+  CATEGORIES_CONFIG_LIST,
+  type CategoryConfig,
+} from "@/modules/category";
 
 export async function getCategoryConfigByUrlOrNotFound(
   slug: string,

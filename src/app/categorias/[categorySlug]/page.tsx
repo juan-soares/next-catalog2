@@ -1,4 +1,5 @@
 import { redirect } from "next/navigation";
+import { AddNewItemLink } from "@/shared/components";
 import { getCategoryConfigByUrlOrNotFound } from "@/modules/category/server";
 import { getMediaListViewByCategory } from "@/modules/media/server";
 import { getAttributeListView } from "@/modules/attribute/server";
@@ -27,6 +28,8 @@ export default async function CategoryPage({ params }: Props) {
   return (
     <div>
       <h1>{category.pluralTitle}</h1>
+
+      <AddNewItemLink baseUrl={category.url} />
 
       <MediaFilters
         structure={category.structure}

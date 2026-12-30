@@ -1,9 +1,9 @@
 import type { AttributeView } from "@/modules/attribute";
 import type { FranchiseView } from "@/modules/franchise";
-import { MediaBaseFilters } from "@/modules/media/structures/base/client";
-import { MovieFilters } from "@/modules/media/structures/movie/client";
 import type { MediaStructureKey } from "@/modules/media";
 import { MediaFilter } from "@/modules/media/client";
+import { MediaBaseFilters } from "@/modules/media/structures/base/client";
+import { MovieFilters } from "@/modules/media/structures/movie/client";
 
 type Props = {
   structure: MediaStructureKey;
