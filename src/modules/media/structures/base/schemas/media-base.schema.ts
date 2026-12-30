@@ -11,4 +11,7 @@ export const mediaBaseSchema = z.object({
   synopsis: z.string().trim().min(1, "A sinopse é obrigatória"),
 
   mostRecentFranchiseId: z.string().trim().min(1, "A franquia é obrigatória"),
+
+  acquired: z.enum(["true", "false"]).transform((value) => value === "true"),
+  consumed: z.enum(["true", "false"]).transform((value) => value === "true"),
 });

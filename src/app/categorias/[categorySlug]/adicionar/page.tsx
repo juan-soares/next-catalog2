@@ -11,7 +11,7 @@ type Props = {
 export default async function CreateMediaPage({ params }: Props) {
   const { categorySlug } = await params;
 
-  const category = getCategoryConfigByUrlOrNotFound(categorySlug);
+  const category = await getCategoryConfigByUrlOrNotFound(categorySlug);
 
   const [attributes, franchises] = await Promise.all([
     getAttributeListView(),
@@ -24,9 +24,10 @@ export default async function CreateMediaPage({ params }: Props) {
 
   return (
     <div>
-      <h1>Adicionar {(await category).singularTitle}</h1>
+      <h1>Adicionar {category.singularTitle}</h1>
 
       <CreateMediaForm
+        category={category}
         attributes={attributes.data}
         franchises={franchises.data}
       />
