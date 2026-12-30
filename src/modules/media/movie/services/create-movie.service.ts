@@ -55,6 +55,8 @@ export async function createMovieService(
       };
     }
 
+    console.log(doc);
+
     return {
       ok: true,
       data: mapMovieDocToSummaryView(doc),

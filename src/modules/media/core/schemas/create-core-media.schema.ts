@@ -15,5 +15,18 @@ export const createCoreMediaSchema = z.object({
 
   synopsis: z.string().trim().min(1, "A sinopse é obrigatória"),
 
+  languageIds: z
+    .array(z.string().trim().min(1, "Valor obrigatório."))
+    .min(1, "Selecione um idioma."),
+  universeIds: z
+    .array(z.string().trim().min(1, "Valor obrigatório."))
+    .min(1, "Selecione um universo."),
+  genreIds: z
+    .array(z.string().trim().min(1, "Valor obrigatório."))
+    .min(1, "Selecione um genero."),
+  themeIds: z
+    .array(z.string().trim().min(1, "Valor obrigatório."))
+    .min(1, "Selecione uma temática."),
+
   cover: assetImageSchema,
 });

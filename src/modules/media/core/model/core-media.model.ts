@@ -38,6 +38,19 @@ export const coreMediaSchema = new Schema(
       required: [true, "A sinopse é obrigatória"],
     },
 
+    languageIds: {
+      type: [{ type: Schema.Types.ObjectId, ref: "Attribute" }],
+      required: true,
+    },
+    genreIds: {
+      type: [{ type: Schema.Types.ObjectId, ref: "Attribute" }],
+      required: true,
+    },
+    themeIds: {
+      type: [{ type: Schema.Types.ObjectId, ref: "Attribute" }],
+      required: true,
+    },
+
     cover: {
       type: AssetSchema,
       required: [true, "A capa é obrigatória"],
