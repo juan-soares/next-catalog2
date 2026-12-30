@@ -10,6 +10,7 @@ export function MovieInputs({ resolutions }: Props) {
     <fieldset>
       <legend>Campos Específicos</legend>
 
+      <input type="hidden" name="structure" value="movie" />
       <MovieFilters resolutions={resolutions} />
     </fieldset>
   );
