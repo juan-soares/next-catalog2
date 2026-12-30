@@ -1,7 +1,9 @@
 import { redirect } from "next/navigation";
 import { getCategoryConfigByUrlOrNotFound } from "@/modules/category/server";
-import { MediaList } from "@/modules/media/client";
-import { getMediaListViewByCategory } from "@/modules/media/services";
+import { getMediaListViewByCategory } from "@/modules/media/server";
+import { getAttributeListView } from "@/modules/attribute/server";
+import { getAllFranchisesView } from "@/modules/franchise/server";
+import { MediaFilters, MediaList } from "@/modules/media/client";
 
 type Props = {
   params: Promise<{ categorySlug: string }>;
@@ -12,19 +14,26 @@ export default async function CategoryPage({ params }: Props) {
 
   const category = await getCategoryConfigByUrlOrNotFound(categorySlug);
 
-  const response = await getMediaListViewByCategory(category.key);
+  const [medias, attributes, franchises] = await Promise.all([
+    getMediaListViewByCategory(category.key),
+    getAttributeListView(),
+    getAllFranchisesView(),
+  ]);
 
-  if (!response.ok) {
+  if (!medias.ok || !attributes.ok || !franchises.ok) {
     redirect("/error");
   }
 
-  const medias = response.data;
-
   return (
     <div>
-      <h1>{category.singularTitle}</h1>
+      <h1>{category.pluralTitle}</h1>
 
-      <MediaList list={medias} categoryUrl={category.url} />
+      <MediaFilters
+        structure={category.structure}
+        attributes={attributes.data}
+        franchises={franchises.data}
+      />
+      <MediaList list={medias.data} categoryUrl={category.url} />
     </div>
   );
 }

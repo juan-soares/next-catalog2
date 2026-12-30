@@ -1,0 +1,1 @@
+export const STRUCTURES_KEY_LIST_CONFIG = ["movie"] as const;
