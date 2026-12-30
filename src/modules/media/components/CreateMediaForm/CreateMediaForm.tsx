@@ -1,6 +1,6 @@
 import type { AttributeView } from "@/modules/attribute";
 import type { FranchiseView } from "@/modules/franchise";
-import type { CategoryConfig, CategoryKey } from "@/modules/category";
+import type { CategoryConfig } from "@/modules/category";
 
 import { Form } from "@/shared/components";
 import { MediaBaseInputs } from "@/modules/media/structures/base/client";

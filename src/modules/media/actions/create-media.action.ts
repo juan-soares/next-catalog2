@@ -24,8 +24,6 @@ export async function createMediaAction(
       resolutionIds,
     });
 
-    console.log(zod.data);
-
     return {
       status: "success",
       message: "Midia salva com sucesso!",
