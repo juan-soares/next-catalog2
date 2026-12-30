@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { Types } from "mongoose";
 
 export const mediaBaseSchema = z.object({
   title: z.string().trim().min(1, "O título é obrigatório"),
@@ -11,13 +12,37 @@ export const mediaBaseSchema = z.object({
   synopsis: z.string().trim().min(1, "A sinopse é obrigatória"),
 
   languageIds: z
-    .array(z.string().trim())
+    .array(
+      z
+        .string()
+        .trim()
+        .refine((value) => Types.ObjectId.isValid(value), "ID inválido"),
+    )
     .min(1, "Selecione ao menos uma opção."),
   universeIds: z
-    .array(z.string().trim())
+    .array(
+      z
+        .string()
+        .trim()
+        .refine((value) => Types.ObjectId.isValid(value), "ID inválido"),
+    )
     .min(1, "Selecione ao menos uma opção."),
-  genreIds: z.array(z.string().trim()).min(1, "Selecione ao menos uma opção."),
-  themeIds: z.array(z.string().trim()).min(1, "Selecione ao menos uma opção."),
+  genreIds: z
+    .array(
+      z
+        .string()
+        .trim()
+        .refine((value) => Types.ObjectId.isValid(value), "ID inválido"),
+    )
+    .min(1, "Selecione ao menos uma opção."),
+  themeIds: z
+    .array(
+      z
+        .string()
+        .trim()
+        .refine((value) => Types.ObjectId.isValid(value), "ID inválido"),
+    )
+    .min(1, "Selecione ao menos uma opção."),
 
   mostRecentFranchiseId: z.string().trim().min(1, "A franquia é obrigatória"),
 
