@@ -1,6 +1,9 @@
 import { getCategoryConfigByUrlOrNotFound } from "@/modules/category/server";
-import { MediaCatalogHeader } from "@/modules/media/features/catalog/client";
-import { MoviesCatalog } from "@/modules/media/movie/client";
+import {
+  MediaCatalogAside,
+  MediaCatalogHeader,
+  MediaFilters,
+} from "@/modules/media/features/catalog/client";
 
 type Props = {
   params: Promise<{ categorySlug: string }>;
@@ -18,6 +21,10 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   return (
     <div>
       <MediaCatalogHeader sort={sort ?? ""} title={category.pluralTitle} />
+
+      <MediaCatalogAside>
+        <MediaFilters groups={[]} />
+      </MediaCatalogAside>
     </div>
   );
 }
