@@ -2,7 +2,9 @@ import { getCategoryConfigByUrlOrNotFound } from "@/modules/category/server";
 import {
   MediaCatalogAside,
   MediaCatalogHeader,
+  MediaCatalogMain,
   MediaFilters,
+  MediaList,
 } from "@/modules/media/features/catalog/client";
 
 type Props = {
@@ -25,6 +27,10 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       <MediaCatalogAside>
         <MediaFilters groups={[]} />
       </MediaCatalogAside>
+
+      <MediaCatalogMain>
+        <MediaList categoryUrl={category.url} list={[]} />
+      </MediaCatalogMain>
     </div>
   );
 }

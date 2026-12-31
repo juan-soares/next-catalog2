@@ -8,3 +8,5 @@ export * from "./MediaCatalogHeader";
 export * from "./AttributeFilterGroup";
 export * from "./MediaFilters";
 export * from "./MediaCatalogAside";
+
+export * from "./MediaCatalogMain";
