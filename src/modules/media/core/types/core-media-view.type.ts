@@ -1,6 +1,7 @@
 import type { AssetImageView } from "@/modules/assets";
 
 export type CoreMediaSummaryView = {
+  id: string;
   slug: string;
   url: string;
 

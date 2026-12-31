@@ -3,6 +3,7 @@ import type { MovieDoc } from "@/modules/media/movie";
 
 export function mapMovieDocToSummaryView(doc: MovieDoc): CoreMediaSummaryView {
   return {
+    id: doc._id.toString(),
     slug: doc.slug,
     url: doc.url,
 

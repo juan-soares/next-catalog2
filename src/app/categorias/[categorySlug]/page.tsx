@@ -1,20 +1,23 @@
 import { getCategoryConfigByUrlOrNotFound } from "@/modules/category/server";
-import { AddNewItemLink } from "@/shared/components";
+import { MediaCatalogHeader } from "@/modules/media/features/catalog/client";
+import { MoviesCatalog } from "@/modules/media/movie/client";
 
 type Props = {
   params: Promise<{ categorySlug: string }>;
+  searchParams: Promise<{ sort?: string }>;
 };
 
-export default async function CategoryPage({ params }: Props) {
+export default async function CategoryPage({ params, searchParams }: Props) {
   const { categorySlug } = await params;
+  const { sort } = await searchParams;
 
   const category = await getCategoryConfigByUrlOrNotFound(categorySlug);
 
+  const { structure } = category;
+
   return (
     <div>
-      <h1>{category.pluralTitle}</h1>
-
-      <AddNewItemLink baseUrl={category.url} />
+      <MediaCatalogHeader sort={sort ?? ""} title={category.pluralTitle} />
     </div>
   );
 }

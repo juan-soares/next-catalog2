@@ -1,15 +1,13 @@
 import type { CategoryKey } from "@/modules/category";
 import { Form } from "@/shared/components";
-import { createMovieAction } from "@/modules/media/movie/client";
 import { GroupedAttributesByType } from "@/modules/attribute";
 import { MediaAttributeTypeFields } from "@/modules/media/features/attribute-fields/client";
+import { MOVIE_ATTRIBUTES_CONFIG } from "@/modules/media/movie";
+import { createMovieAction } from "@/modules/media/movie/client";
 
 type Props = {
   category: CategoryKey;
-  attributes: Pick<
-    GroupedAttributesByType,
-    "language" | "universe" | "resolution" | "genre" | "theme"
-  >;
+  attributes: GroupedAttributesByType;
 };
 
 export async function CreateMovieForm({ category, attributes }: Props) {
@@ -58,11 +56,12 @@ export async function CreateMovieForm({ category, attributes }: Props) {
       <fieldset>
         <legend>Atributos</legend>
 
-        <MediaAttributeTypeFields {...attributes.language} />
-        <MediaAttributeTypeFields {...attributes.universe} />
-        <MediaAttributeTypeFields {...attributes.resolution} />
-        <MediaAttributeTypeFields {...attributes.genre} />
-        <MediaAttributeTypeFields {...attributes.theme} />
+        {MOVIE_ATTRIBUTES_CONFIG.map((attribute) => (
+          <MediaAttributeTypeFields
+            key={attribute}
+            {...attributes[attribute]}
+          />
+        ))}
       </fieldset>
     </Form>
   );
